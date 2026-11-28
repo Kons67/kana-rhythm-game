@@ -1,3 +1,5 @@
+not done yet just wanted a draft
+
 The game is like osu but instead of tapping circles you tap kana (the characters) to the beat of the song. 
 
 I made this game because I like rhythm games such as osu, geometry dash, and adofai and also wanted to combine it with another thing I like,
