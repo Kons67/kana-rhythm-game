@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://btnaa8db8ou26"]
+
+[ext_resource type="Script" uid="uid://dmls46u6m7fnt" path="res://parent_chart.gd" id="1_k5l36"]
+
+[node name="Chart" type="Control" unique_id=1135900024]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k5l36")
+
+[node name="Cells" type="Control" parent="." unique_id=1361964670]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2

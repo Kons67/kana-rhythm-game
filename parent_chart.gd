@@ -1,0 +1,67 @@
+extends Control
+
+# whyd godot make kanacell.gd this jumble but ok
+const KANACELL = preload("uid://dbg1qbmxf15fs")
+
+const CellSize : int = 104
+signal cell_tapped(kana: String)
+
+# layout of traditional hiragana chart, i hope godot supports japanese :pray emoji:
+# i could make the one line of doom
+# later me is gonna have a fun time translating this 
+var chart_layout := {
+	"あ": Vector2i(9, 0), "い": Vector2i(9, 1), "う": Vector2i(9, 2), "え": Vector2i(9, 3), "お": Vector2i(9, 4), "か": Vector2i(8, 0), "き": Vector2i(8, 1), "く": Vector2i(8, 2), "け": Vector2i(8, 3), "こ": Vector2i(8, 4), "さ": Vector2i(7, 0), "し": Vector2i(7, 1), "す": Vector2i(7, 2), "せ": Vector2i(7, 3), "そ": Vector2i(7, 4), "た": Vector2i(6, 0), "ち": Vector2i(6, 1), "つ": Vector2i(6, 2), "て": Vector2i(6, 3), "と": Vector2i(6, 4), "な": Vector2i(5, 0), "に": Vector2i(5, 1), "ぬ": Vector2i(5, 2), "ね": Vector2i(5, 3), "の": Vector2i(5, 4), "は": Vector2i(4, 0), "ひ": Vector2i(4, 1), "ふ": Vector2i(4, 2), "へ": Vector2i(4, 3), "ほ": Vector2i(4, 4), "ま": Vector2i(3, 0), "み": Vector2i(3, 1), "む": Vector2i(3, 2), "め": Vector2i(3, 3), "も": Vector2i(3, 4), "や": Vector2i(2, 0), "ゆ": Vector2i(2, 2), "よ": Vector2i(2, 4), "ら": Vector2i(1, 0), "り": Vector2i(1, 1), "る": Vector2i(1, 2), "れ": Vector2i(1, 3), "ろ": Vector2i(1, 4), "わ": Vector2i(0, 1), "ん": Vector2i(0, 2), "を": Vector2i(0, 3)
+}
+
+var cells := {}
+var gridkana := {}
+var hovered := Vector2i(-1, -1)
+
+# big ahh function makes the grid
+func _ready() -> void:
+	var max_x : int = 0
+	var max_y : int = 0
+	for kana in chart_layout:
+		var loop: Vector2i = chart_layout[kana]
+		var cell: KanaCell = KANACELL.instantiate()
+		cell.setup(kana, loop)
+		cell.position = cell_to_pos(loop)
+		$Cells.add_child(cell)
+		cells[kana] = cell
+		gridkana[loop] = kana
+		max_x = maxi(max_x, loop.x)
+		max_y = maxi(max_y, loop.y)
+	size = Vector2(max_x + 1, max_y + 1) * CellSize
+
+# transforms the vector 2 cords from chart layout to pixels
+func cell_to_pos(loop: Vector2i) -> Vector2:
+	return Vector2(loop) * CellSize
+	 
+# opposite of cell to poss who wouldve guessed
+func pos_to_cell(local: Vector2) -> Vector2i:
+	return Vector2i(floor(local.x / CellSize), floor(local.y / CellSize))
+
+# sets the cell state
+func set_cell_state(kana: String, s: KanaCell.State) -> void:
+	if cells.has(kana):
+		cells[kana].state = s
+
+# el test func
+func _process(_delta: float) -> void:
+	var something := pos_to_cell(get_local_mouse_position())
+	if something == hovered:
+		return
+	if gridkana.has(hovered):
+		set_cell_state(gridkana[hovered], KanaCell.State.IDLE)
+	hovered = something
+	if gridkana.has(something):
+		set_cell_state(gridkana[something], KanaCell.State.NOW)
+
+# unhandled input?
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("tap"):
+		var anything := pos_to_cell(get_local_mouse_position())
+		if gridkana.has(anything):
+			cell_tapped.emit(gridkana[anything])
+# something and anything are good variable names right?
+# line 67

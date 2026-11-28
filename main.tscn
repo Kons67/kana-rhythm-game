@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://brm8lnt1epk2t"]
+
+[ext_resource type="Script" uid="uid://c0hvtlrv2urn6" path="res://node.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://btnaa8db8ou26" path="res://parent_chart.tscn" id="1_ig7tw"]
+
+[node name="Main" type="Node" unique_id=556394931]
+script = ExtResource("1_0xm2m")
+
+[node name="Chart" parent="." unique_id=1135900024 instance=ExtResource("1_ig7tw")]
