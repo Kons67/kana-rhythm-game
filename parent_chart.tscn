@@ -1,6 +1,32 @@
 [gd_scene format=3 uid="uid://btnaa8db8ou26"]
 
 [ext_resource type="Script" uid="uid://dmls46u6m7fnt" path="res://parent_chart.gd" id="1_k5l36"]
+[ext_resource type="AudioStream" uid="uid://wq1oqjc0yvht" path="res://Young Girl A.mp3" id="2_68coh"]
+
+[sub_resource type="Animation" id="Animation_rajq7"]
+resource_name = "younggirla"
+length = 60.1
+step = 0.1
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioStreamPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 52.08519,
+"stream": ExtResource("2_68coh")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fb0bx"]
+_data = {
+&"younggirla": SubResource("Animation_rajq7")
+}
 
 [node name="Chart" type="Control" unique_id=1135900024]
 layout_mode = 3
@@ -16,3 +42,8 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2015716973]
+libraries/ = SubResource("AnimationLibrary_fb0bx")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=321504480]

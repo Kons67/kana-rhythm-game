@@ -49,7 +49,7 @@ func set_cell_state(kana: String, s: KanaCell.State) -> void:
 	if cells.has(kana):
 		cells[kana].state = s
 
-# el test func
+# el test func, checks if mouse is hovering over a cell and changes the state
 func _process(_delta: float) -> void:
 	var something := pos_to_cell(get_local_mouse_position())
 	if something == hovered:
@@ -60,11 +60,11 @@ func _process(_delta: float) -> void:
 	if gridkana.has(something):
 		set_cell_state(gridkana[something], KanaCell.State.NOW)
 
-# unhandled input?
+# if user taps the tap key it emits a signal to node.gd
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("tap"):
 		var anything := pos_to_cell(get_local_mouse_position())
+# line 67
 		if gridkana.has(anything):
 			cell_tapped.emit(gridkana[anything])
 # something and anything are good variable names right?
-# line 67
