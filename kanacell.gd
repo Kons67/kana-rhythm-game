@@ -6,6 +6,9 @@ enum State { IDLE, NEXT, NOW }
 var kana = ""
 var grid_position = Vector2i.ZERO
 var state: State = State.IDLE : set = set_state
+@export var idle: Theme
+@export var next: Theme
+@export var now: Theme
 
 
 func setup(k: String, pos: Vector2i):
@@ -18,10 +21,8 @@ func setup(k: String, pos: Vector2i):
 func set_state(s: State):
 	state = s
 	if s == State.IDLE:
-		$Background.color = Color.BLACK
+		self.theme = idle
 	elif s == State.NEXT:
-		$Background.color = Color.YELLOW
-		modulate.a = 0.5
+		self.theme = next
 	elif s == State.NOW:
-		$Background.color = Color.WHITE
-		modulate.a = 1
+		self.theme = now

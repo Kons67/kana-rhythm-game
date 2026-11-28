@@ -1,0 +1,5 @@
+[gd_resource type="Theme" format=3 uid="uid://cbafbl1xogqyo"]
+
+[resource]
+Label/colors/font_color = Color(0.49803922, 0.49803922, 0.49803922, 0.5176471)
+Label/colors/font_outline_color = Color(0, 0, 0, 0)

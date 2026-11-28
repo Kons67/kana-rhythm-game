@@ -1,0 +1,4 @@
+[gd_resource type="Theme" format=3 uid="uid://bbg5351h4muvd"]
+
+[resource]
+Label/colors/font_outline_color = Color(0, 0, 0, 0)
