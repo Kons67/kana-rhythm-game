@@ -1,12 +1,27 @@
 extends Control
 
 # chatbbt make me kana rhythm game make no mistakes
-
 # whyd godot make kanacell.gd this jumble but ok
 const KANACELL = preload("uid://dbg1qbmxf15fs")
-
 const CellSize : int = 104
 signal cell_tapped(kana: String)
+
+var cells := {}
+var gridkana := {}
+var hovered := Vector2i(-1, -1)
+var stored_kana : String = "あ"
+
+# vars for the kana incoming
+@export var travel_time : float = 1.0
+@export var note_scene: PackedScene
+@export var spawn_distance : int = 400
+
+# T = top, R = right, B = bottom, L = left
+enum Direction { TL, T, TR, L, R, BL, B, BR }
+@export var direction: Direction
+
+# second one line of doom
+const DIR_VECTORS = { Direction.T: Vector2(0, -1), Direction.TR: Vector2(1, -1), Direction.R: Vector2(1, 0), Direction.BR: Vector2(1, 1), Direction.BL: Vector2(-1, 1), Direction.L: Vector2(-1, 0), Direction.TL: Vector2(-1, -1) }
 
 # layout of traditional hiragana chart, i hope godot supports japanese :pray emoji:
 # i could make the one line of doom
@@ -15,10 +30,6 @@ signal cell_tapped(kana: String)
 var chart_layout := {
 	"あ": Vector2i(9, 0), "い": Vector2i(9, 1), "う": Vector2i(9, 2), "え": Vector2i(9, 3), "お": Vector2i(9, 4), "か": Vector2i(8, 0), "き": Vector2i(8, 1), "く": Vector2i(8, 2), "け": Vector2i(8, 3), "こ": Vector2i(8, 4), "さ": Vector2i(7, 0), "し": Vector2i(7, 1), "す": Vector2i(7, 2), "せ": Vector2i(7, 3), "そ": Vector2i(7, 4), "た": Vector2i(6, 0), "ち": Vector2i(6, 1), "つ": Vector2i(6, 2), "て": Vector2i(6, 3), "と": Vector2i(6, 4), "な": Vector2i(5, 0), "に": Vector2i(5, 1), "ぬ": Vector2i(5, 2), "ね": Vector2i(5, 3), "の": Vector2i(5, 4), "は": Vector2i(4, 0), "ひ": Vector2i(4, 1), "ふ": Vector2i(4, 2), "へ": Vector2i(4, 3), "ほ": Vector2i(4, 4), "ま": Vector2i(3, 0), "み": Vector2i(3, 1), "む": Vector2i(3, 2), "め": Vector2i(3, 3), "も": Vector2i(3, 4), "や": Vector2i(2, 0), "ゆ": Vector2i(2, 2), "よ": Vector2i(2, 4), "ら": Vector2i(1, 0), "り": Vector2i(1, 1), "る": Vector2i(1, 2), "れ": Vector2i(1, 3), "ろ": Vector2i(1, 4), "わ": Vector2i(0, 1), "ん": Vector2i(0, 2), "を": Vector2i(0, 3)
 }
-
-var cells := {}
-var gridkana := {}
-var hovered := Vector2i(-1, -1)
 
 # big ahh function makes the grid
 func _ready() -> void:
@@ -35,6 +46,9 @@ func _ready() -> void:
 		max_x = maxi(max_x, loop.x)
 		max_y = maxi(max_y, loop.y)
 	size = Vector2(max_x + 1, max_y + 1) * CellSize
+#	gives each cell a kana
+	for cell in $Cells.get_children():
+		cells[cell.kana] = cell
 
 # transforms the vector 2 cords from chart layout to pixels
 func cell_to_pos(loop: Vector2i) -> Vector2:
@@ -68,3 +82,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		if gridkana.has(anything):
 			cell_tapped.emit(gridkana[anything])
 # something and anything are good variable names right?
+
+# wip
+func incoming(kana: String) -> void:
+	var cell: Control = cells[kana]
+	var note = note_scene.instantiate()
+	var starting_offset: Vector2 = DIR_VECTORS[direction] * spawn_distance
+	var tween = create_tween()
+	add_child(note)
+	note.text = kana
+	note.global_position = cell.global_position + starting_offset
+	#tween.tween
+	
