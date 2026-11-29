@@ -12,16 +12,19 @@ var hovered := Vector2i(-1, -1)
 var stored_kana : String = "あ"
 
 # vars for the kana incoming
+
 @export var travel_time : float = 1.0
+@export var start_scale : float = 3.0
 @export var note_scene: PackedScene
 @export var spawn_distance : int = 400
+@export_range(0,360, 1) var direction : float = 0
 
 # T = top, R = right, B = bottom, L = left
-enum Direction { TL, T, TR, L, R, BL, B, BR }
-@export var direction: Direction
-
-# second one line of doom
-const DIR_VECTORS = { Direction.T: Vector2(0, -1), Direction.TR: Vector2(1, -1), Direction.R: Vector2(1, 0), Direction.BR: Vector2(1, 1), Direction.BL: Vector2(-1, 1), Direction.L: Vector2(-1, 0), Direction.TL: Vector2(-1, -1) }
+#enum Direction { TL, T, TR, L, R, BL, B, BR }
+#
+#
+## second one line of doom
+#const DIR_VECTORS = { Direction.T: Vector2(0, -1), Direction.TR: Vector2(1, -1), Direction.R: Vector2(1, 0), Direction.BR: Vector2(1, 1), Direction.BL: Vector2(-1, 1), Direction.L: Vector2(-1, 0), Direction.TL: Vector2(-1, -1) }
 
 # layout of traditional hiragana chart, i hope godot supports japanese :pray emoji:
 # i could make the one line of doom
@@ -61,6 +64,7 @@ func pos_to_cell(local: Vector2) -> Vector2i:
 # sets the cell state
 func set_cell_state(kana: String, s: KanaCell.State) -> void:
 	if cells.has(kana):
+		# line 67
 		cells[kana].state = s
 
 # el test func, checks if mouse is hovering over a cell and changes the state
@@ -78,19 +82,30 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("tap"):
 		var anything := pos_to_cell(get_local_mouse_position())
-# line 67
 		if gridkana.has(anything):
 			cell_tapped.emit(gridkana[anything])
 # something and anything are good variable names right?
 
-# wip
+# functino for the next kanas coming into the kana
 func incoming(kana: String) -> void:
 	var cell: Control = cells[kana]
 	var note = note_scene.instantiate()
-	var starting_offset: Vector2 = DIR_VECTORS[direction] * spawn_distance
-	var tween = create_tween()
 	add_child(note)
 	note.text = kana
-	note.global_position = cell.global_position + starting_offset
-	#tween.tween
+#	makes the next kana centered
+	var half : Vector2 = note.get_combined_minimum_size() / 2
+	note.pivot_offset = half
+#	calculates the cord of the kana incomding 
+	var angle = deg_to_rad(direction)
+	var offset = Vector2(cos(angle), sin(angle)) * spawn_distance
+	var target = cell.global_position + Vector2(CellSize, CellSize) / 2 - half
+	note.global_position = target + offset
+	note.scale = Vector2.ONE * start_scale
+#	tween is tweening
+	var tween = create_tween().set_parallel(true)
+	tween.tween_property(note, "global_position", target, travel_time)
+	tween.tween_property(note, "scale", Vector2.ONE, travel_time)
 	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("test"):
+		incoming("あ")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dmls46u6m7fnt" path="res://parent_chart.gd" id="1_k5l36"]
 [ext_resource type="AudioStream" uid="uid://wq1oqjc0yvht" path="res://Young Girl A.mp3" id="2_68coh"]
+[ext_resource type="PackedScene" uid="uid://dousrsr2wrg6o" path="res://note.tscn" id="2_rajq7"]
 
 [sub_resource type="Animation" id="Animation_rajq7"]
 resource_name = "younggirla"
@@ -36,6 +37,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k5l36")
+travel_time = 0.5
+note_scene = ExtResource("2_rajq7")
+spawn_distance = 200
+direction = 119.0
 
 [node name="Cells" type="Control" parent="." unique_id=1361964670]
 anchors_preset = 0
