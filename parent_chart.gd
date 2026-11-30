@@ -87,8 +87,9 @@ func _unhandled_input(event: InputEvent) -> void:
 # something and anything are good variable names right?
 
 # functino for the next kanas coming into the kana
-func incoming(kana: String) -> void:
+func incoming(kana: String, dir: float) -> void:
 	var cell: Control = cells[kana]
+	kana = kana.strip_edges()
 	var note = note_scene.instantiate()
 	add_child(note)
 	note.text = kana
@@ -96,16 +97,18 @@ func incoming(kana: String) -> void:
 	var half : Vector2 = note.get_combined_minimum_size() / 2
 	note.pivot_offset = half
 #	calculates the cord of the kana incomding 
-	var angle = deg_to_rad(direction)
+	var angle = deg_to_rad(dir)
 	var offset = Vector2(cos(angle), sin(angle)) * spawn_distance
 	var target = cell.global_position + Vector2(CellSize, CellSize) / 2 - half
 	note.global_position = target + offset
 	note.scale = Vector2.ONE * start_scale
+	print("direction ", direction, " -> offset ", offset)
 #	tween is tweening
 	var tween = create_tween().set_parallel(true)
 	tween.tween_property(note, "global_position", target, travel_time)
 	tween.tween_property(note, "scale", Vector2.ONE, travel_time)
+	tween.chain().tween_callback(note.queue_free)
 	
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("test"):
-		incoming("あ")
+#func _input(event: InputEvent) -> void:
+	#if event.is_action_pressed("test"):
+		#incoming("あ")
