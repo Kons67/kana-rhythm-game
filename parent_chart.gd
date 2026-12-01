@@ -6,22 +6,39 @@ const KANACELL = preload("uid://dbg1qbmxf15fs")
 const CellSize : int = 104
 signal cell_tapped(kana: String)
 
+# vars for the grid and kana
 var cells := {}
 var gridkana := {}
 var hovered := Vector2i(-1, -1)
 var stored_kana : String = "あ"
 
 # vars for the kana incoming
-
 @export var travel_time : float = 1.0
 @export var start_scale : float = 3.0
 @export var note_scene: PackedScene
 @export var spawn_distance : int = 400
 @export_range(0,360, 1) var direction : float = 0
 
+# vars for the scoring system
+signal judge(result: String, points: int)
+# change the scoring systems for future
+@export var perfect_ms : float = 50
+@export var great_ms : float = 100
+@export var ok_ms : float = 150
+@export var miss_ms : float = 250
+@export var score_label : Label
+# what the variables are basing on
+const REF_TRAVEL_TIME : float = 1
+const REF_START_CYCLE : float = 3
+const REF_SPAWN_DISTANCE : float = 400
+# notes and score and shit
+var active_notes : Array = []
+var score : int = 0
+
 # T = top, R = right, B = bottom, L = left
 #enum Direction { TL, T, TR, L, R, BL, B, BR }
-#
+# 
+# land of lost code :o
 #
 ## second one line of doom
 #const DIR_VECTORS = { Direction.T: Vector2(0, -1), Direction.TR: Vector2(1, -1), Direction.R: Vector2(1, 0), Direction.BR: Vector2(1, 1), Direction.BL: Vector2(-1, 1), Direction.L: Vector2(-1, 0), Direction.TL: Vector2(-1, -1) }
@@ -47,6 +64,7 @@ func _ready() -> void:
 		cells[kana] = cell
 		gridkana[loop] = kana
 		max_x = maxi(max_x, loop.x)
+# line 67
 		max_y = maxi(max_y, loop.y)
 	size = Vector2(max_x + 1, max_y + 1) * CellSize
 #	gives each cell a kana
@@ -64,7 +82,6 @@ func pos_to_cell(local: Vector2) -> Vector2i:
 # sets the cell state
 func set_cell_state(kana: String, s: KanaCell.State) -> void:
 	if cells.has(kana):
-		# line 67
 		cells[kana].state = s
 
 # el test func, checks if mouse is hovering over a cell and changes the state
@@ -102,13 +119,40 @@ func incoming(kana: String, dir: float) -> void:
 	var target = cell.global_position + Vector2(CellSize, CellSize) / 2 - half
 	note.global_position = target + offset
 	note.scale = Vector2.ONE * start_scale
+#	used to check if the calculations are right
 	print("direction ", direction, " -> offset ", offset)
+	
+	var something = window_factor()
+	active_notes.append({
+		"kana": kana,
+		"node": note,
+		"hit_time": now() + travel_time,
+		"perfect": perfect_ms * something / 1000,
+		"great": great_ms * something / 1000,
+		"ok": ok_ms * something / 1000,
+		"miss": miss_ms * something / 1000
+	})
 #	tween is tweening
 	var tween = create_tween().set_parallel(true)
 	tween.tween_property(note, "global_position", target, travel_time)
 	tween.tween_property(note, "scale", Vector2.ONE, travel_time)
 	tween.chain().tween_callback(note.queue_free)
 	
+func now() -> float:
+	return Time.get_ticks_msec() / 1000
+
+# ngl i lowk used the big claude to help on this function cuz ts was complicated
+func window_factor() -> float:
+	var ref_speed = (REF_SPAWN_DISTANCE + (REF_START_CYCLE - 1) * CellSize / 2) / REF_TRAVEL_TIME
+	var speed = (spawn_distance + (start_scale - 1) * CellSize / 2) / travel_time
+	return clampf(ref_speed / speed, 0.5, 2)
+# my best to explain it
+# so a note gets put in the active_notes list cuz of active_notes.append, then when it asks for scoring 
+# it calls window factor which calculates how close the user hit the kana based on the hit time
+# then it like it returns the score or smth idrk
+
+
+
 #func _input(event: InputEvent) -> void:
 	#if event.is_action_pressed("test"):
 		#incoming("あ")

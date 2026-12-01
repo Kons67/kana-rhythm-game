@@ -149,6 +149,10 @@ _data = {
 &"younggirla": SubResource("Animation_rajq7")
 }
 
+[sub_resource type="Theme" id="Theme_u6b15"]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 48
+
 [node name="Chart" type="Control" unique_id=1135900024]
 layout_mode = 3
 anchors_preset = 15
@@ -174,3 +178,25 @@ autoplay = &"younggirla"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=321504480]
 volume_db = -15.23
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=182230520]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=148476918]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_u6b15")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1655520844]
+layout_mode = 2
+
+[node name="Score" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=179565793]
+layout_mode = 2
+text = "test"
+horizontal_alignment = 2
