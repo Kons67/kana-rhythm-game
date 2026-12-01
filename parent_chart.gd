@@ -139,7 +139,7 @@ func incoming(kana: String, dir: float) -> void:
 	tween.chain().tween_callback(note.queue_free)
 	
 func now() -> float:
-	return Time.get_ticks_msec() / 1000
+	return Time.get_ticks_msec() / 1_000_000.0
 
 # ngl i lowk used the big claude to help on this function cuz ts was complicated
 func window_factor() -> float:
@@ -151,8 +151,44 @@ func window_factor() -> float:
 # it calls window factor which calculates how close the user hit the kana based on the hit time
 # then it like it returns the score or smth idrk
 
+# shows score and grade
+func grade(i: Dictionary, result: String, points: int) -> void:
+	active_notes.erase(i)
+	if is_instance_valid(i["node"]):
+		i["node"].queue_free()
+	score += points
+	if score_label:
+		score_label.text = "Score: %d\n%s" % [score, result]
+	judge.emit(result, points)
 
+# judges da tap and returns score
+func judge_tap(kana: String) -> void:
+	var t = now()
+	for i in active_notes:
+		if i["kana"] != kana:
+			continue
+		var diff : float = t - i["hit_time"]
+		var timing = absf(diff)
+#		add more zeros so the user feels better about themselves
+		if timing <= i["perfect"]:
+			grade(i, "Perfect", 300)
+		elif timing <= i["great"]:
+			grade(i, "Great", 100)
+		elif timing <= i["ok"]:
+			grade(i, "Good", 50)
+		elif diff < 0 and timing <= i["miss"]:
+			grade(i, "Miss", 0)
+		else:
+			continue
 
+# i think this function checks misses
+func check_misses() -> void:
+	var something = now()
+	for i in active_notes.duplicate():
+		if something -i["hit_time"] > i["ok"]:
+#			ZERO POINTS FOR MISS >:)
+			grade(i, "Miss", 0)
+			
 #func _input(event: InputEvent) -> void:
 	#if event.is_action_pressed("test"):
 		#incoming("あ")
