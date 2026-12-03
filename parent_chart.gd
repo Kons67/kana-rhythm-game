@@ -36,13 +36,9 @@ const REF_SPAWN_DISTANCE : float = 400
 var active_notes : Array = []
 var score : int = 0
 
-# T = top, R = right, B = bottom, L = left
-#enum Direction { TL, T, TR, L, R, BL, B, BR }
-# 
-# land of lost code :o
-#
-## second one line of doom
-#const DIR_VECTORS = { Direction.T: Vector2(0, -1), Direction.TR: Vector2(1, -1), Direction.R: Vector2(1, 0), Direction.BR: Vector2(1, 1), Direction.BL: Vector2(-1, 1), Direction.L: Vector2(-1, 0), Direction.TL: Vector2(-1, -1) }
+# variables for kana timing
+var chart_notes : Array = []
+var next_note := 0
 
 # layout of traditional hiragana chart, i hope godot supports japanese :pray emoji:
 # i could make the one line of doom
@@ -65,12 +61,15 @@ func _ready() -> void:
 		cells[kana] = cell
 		gridkana[loop] = kana
 		max_x = maxi(max_x, loop.x)
-# line 67
 		max_y = maxi(max_y, loop.y)
 	size = Vector2(max_x + 1, max_y + 1) * CellSize
 #	gives each cell a kana
+#	line 67
 	for cell in $Cells.get_children():
 		cells[cell.kana] = cell
+	$AnimationPlayer.animation_started.connect(load_chart)
+	if $AnimationPlayer.is_playing():
+		load_chart($AnimationPlayer.current_animation)
 
 # transforms the vector 2 cords from chart layout to pixels
 func cell_to_pos(loop: Vector2i) -> Vector2:
@@ -88,6 +87,7 @@ func set_cell_state(kana: String, s: KanaCell.State) -> void:
 # el test func, checks if mouse is hovering over a cell and changes the state
 func _process(_delta: float) -> void:
 	check_misses()
+	spawn_next()
 #	debug for timer
 	if timer_label:
 		timer_label.text = "%.2f s" % $AnimationPlayer.current_animation_position
@@ -110,7 +110,7 @@ func _unhandled_input(event: InputEvent) -> void:
 # something and anything are good variable names right?
 
 # functino for the next kanas coming into the kana
-func incoming(kana: String, dir: float) -> void:
+func incoming(kana: String, dir: float, duration: float) -> void:
 	var cell: Control = cells[kana]
 	kana = kana.strip_edges()
 	var note = note_scene.instantiate()
@@ -132,7 +132,7 @@ func incoming(kana: String, dir: float) -> void:
 	active_notes.append({
 		"kana": kana,
 		"node": note,
-		"hit_time": now() + travel_time,
+		"hit_time": now() + duration,
 		"perfect": perfect_ms * something / 1000,
 		"great": great_ms * something / 1000,
 		"ok": ok_ms * something / 1000,
@@ -140,8 +140,8 @@ func incoming(kana: String, dir: float) -> void:
 	})
 #	tween is tweening
 	var tween = create_tween().set_parallel(true)
-	tween.tween_property(note, "global_position", target, travel_time)
-	tween.tween_property(note, "scale", Vector2.ONE, travel_time)
+	tween.tween_property(note, "global_position", target, duration)
+	tween.tween_property(note, "scale", Vector2.ONE, duration)
 	tween.chain().tween_callback(note.queue_free)
 	
 func now() -> float:
@@ -156,6 +156,41 @@ func window_factor() -> float:
 # so a note gets put in the active_notes list cuz of active_notes.append, then when it asks for scoring 
 # it calls window factor which calculates how close the user hit the kana based on the hit time
 # then it like it returns the score or smth idrk
+
+func beat(_kana: String, _dir: float) -> void:
+	pass
+
+# saves the notes from animation player onto an array so spawn_next can 
+# line up the animation correctly
+# before scale speed and starting offset would make the kana arrive at a 
+# different time than keyed so these 2 functions get rid of that
+func load_chart(animation: StringName) -> void:
+	var something : Animation = $AnimationPlayer.get_animation(animation)
+	chart_notes.clear()
+	next_note = 0
+	for track in something.get_track_count():
+		if something.track_get_type(track) != Animation.TYPE_METHOD:
+			continue
+		for k in something.track_get_key_count(track):
+			if something.method_track_get_name(track, k) != "beat":
+				continue
+			var args = something.method_track_get_params(track, k)
+			chart_notes.append({
+				"time": something.track_get_key_time(track, k),
+				"kana": args[0],
+				"dir": args[1],
+			})
+	chart_notes.sort_custom(func(a, b): return a["time"] < b["time"])
+
+# takes travel time into factor and calculates it so the kana arrives on time
+func spawn_next() -> void:
+	if not $AnimationPlayer.is_playing():
+		return
+	var pos : float = $AnimationPlayer.current_animation_position
+	while next_note < chart_notes.size() and chart_notes[next_note]["time"] - travel_time <= pos:
+		var c = chart_notes[next_note]
+		incoming(c["kana"], c["dir"], c["time"] - pos)
+		next_note += 1
 
 # shows score and grade
 func grade(i: Dictionary, result: String, points: int) -> void:
