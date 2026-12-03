@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dmls46u6m7fnt" path="res://parent_chart.gd" id="1_k5l36"]
 [ext_resource type="AudioStream" uid="uid://wq1oqjc0yvht" path="res://Young Girl A.mp3" id="2_68coh"]
 [ext_resource type="PackedScene" uid="uid://dousrsr2wrg6o" path="res://note.tscn" id="2_rajq7"]
+[ext_resource type="Script" uid="uid://bwku1lcioq61b" path="res://stopwatch.gd" id="4_fb0bx"]
 
 [sub_resource type="Animation" id="Animation_fb0bx"]
 length = 0.001
@@ -153,7 +154,7 @@ _data = {
 Label/colors/font_color = Color(1, 1, 1, 1)
 Label/font_sizes/font_size = 48
 
-[node name="Chart" type="Control" unique_id=1135900024]
+[node name="Chart" type="Control" unique_id=1135900024 node_paths=PackedStringArray("timer_label", "score_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -161,10 +162,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k5l36")
+timer_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Stopwatch")
 travel_time = 0.5
 note_scene = ExtResource("2_rajq7")
 spawn_distance = 200
 direction = 119.0
+score_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Score")
 
 [node name="Cells" type="Control" parent="." unique_id=1361964670]
 anchors_preset = 0
@@ -200,3 +203,8 @@ layout_mode = 2
 layout_mode = 2
 text = "test"
 horizontal_alignment = 2
+
+[node name="Stopwatch" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1194090171]
+layout_mode = 2
+horizontal_alignment = 2
+script = ExtResource("4_fb0bx")

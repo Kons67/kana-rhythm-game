@@ -1,5 +1,6 @@
 extends Control
 
+@export var timer_label : Label
 # chatbbt make me kana rhythm game make no mistakes
 # whyd godot make kanacell.gd this jumble but ok
 const KANACELL = preload("uid://dbg1qbmxf15fs")
@@ -86,6 +87,10 @@ func set_cell_state(kana: String, s: KanaCell.State) -> void:
 
 # el test func, checks if mouse is hovering over a cell and changes the state
 func _process(_delta: float) -> void:
+	check_misses()
+#	debug for timer
+	if timer_label:
+		timer_label.text = "%.2f s" % $AnimationPlayer.current_animation_position
 	var something := pos_to_cell(get_local_mouse_position())
 	if something == hovered:
 		return
@@ -100,6 +105,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("tap"):
 		var anything := pos_to_cell(get_local_mouse_position())
 		if gridkana.has(anything):
+			judge_tap(gridkana[anything])
 			cell_tapped.emit(gridkana[anything])
 # something and anything are good variable names right?
 
@@ -153,6 +159,8 @@ func window_factor() -> float:
 
 # shows score and grade
 func grade(i: Dictionary, result: String, points: int) -> void:
+#	debug for results
+	print("%s %s score: %d" % [i["kana"], result, score + points])
 	active_notes.erase(i)
 	if is_instance_valid(i["node"]):
 		i["node"].queue_free()
@@ -180,7 +188,9 @@ func judge_tap(kana: String) -> void:
 			grade(i, "Miss", 0)
 		else:
 			continue
-
+#		debuggg for timing 
+		print("off by ", roundi(diff * 1000), " ms")
+		
 # i think this function checks misses
 func check_misses() -> void:
 	var something = now()
