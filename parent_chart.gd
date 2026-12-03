@@ -70,6 +70,8 @@ func _ready() -> void:
 	$AnimationPlayer.animation_started.connect(load_chart)
 	if $AnimationPlayer.is_playing():
 		load_chart($AnimationPlayer.current_animation)
+	if score_label:
+		score_label.text = "Score: 0"
 
 # transforms the vector 2 cords from chart layout to pixels
 func cell_to_pos(loop: Vector2i) -> Vector2:
@@ -101,18 +103,22 @@ func _process(_delta: float) -> void:
 		set_cell_state(gridkana[something], KanaCell.State.NOW)
 
 # if user taps the tap key it emits a signal to node.gd
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("tap"):
 		var anything := pos_to_cell(get_local_mouse_position())
 		if gridkana.has(anything):
 			judge_tap(gridkana[anything])
 			cell_tapped.emit(gridkana[anything])
-# something and anything are good variable names right?
+	elif event.is_action_pressed("ui_accept"):
+		incoming("あ", direction, travel_time)
+# something and anything are good variable names right?q
 
 # functino for the next kanas coming into the kana
 func incoming(kana: String, dir: float, duration: float) -> void:
-	var cell: Control = cells[kana]
 	kana = kana.strip_edges()
+	if not cells.has(kana):
+		push_error("No cell for kana: " + kana)
+	var cell: Control = cells[kana]
 	var note = note_scene.instantiate()
 	add_child(note)
 	note.text = kana
@@ -139,13 +145,13 @@ func incoming(kana: String, dir: float, duration: float) -> void:
 		"miss": miss_ms * something / 1000
 	})
 #	tween is tweening
-	var tween = create_tween().set_parallel(true)
+	var tween = note.create_tween().set_parallel(true)
 	tween.tween_property(note, "global_position", target, duration)
 	tween.tween_property(note, "scale", Vector2.ONE, duration)
 	tween.chain().tween_callback(note.queue_free)
 	
 func now() -> float:
-	return Time.get_ticks_msec() / 1_000_000.0
+	return Time.get_ticks_msec() / 1000.0
 
 # ngl i lowk used the big claude to help on this function cuz ts was complicated
 func window_factor() -> float:
@@ -225,6 +231,7 @@ func judge_tap(kana: String) -> void:
 			continue
 #		debuggg for timing 
 		print("off by ", roundi(diff * 1000), " ms")
+		return
 		
 # i think this function checks misses
 func check_misses() -> void:
