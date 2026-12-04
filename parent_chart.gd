@@ -15,7 +15,7 @@ var stored_kana : String = "あ"
 
 # vars for the kana incoming
 @export var travel_time : float = 1.0
-@export var start_scale : float = 3.0
+@export var start_scale : float = 1.0
 @export var note_scene: PackedScene
 @export var spawn_distance : int = 400
 @export_range(0,360, 1) var direction : float = 0
@@ -39,6 +39,8 @@ var score : int = 0
 # variables for kana timing
 var chart_notes : Array = []
 var next_note := 0
+# HOW TO CHANGE NOTE TIMING IMPORTANT!!!!!!
+@export var offset_ms := 92
 
 # layout of traditional hiragana chart, i hope godot supports japanese :pray emoji:
 # i could make the one line of doom
@@ -104,6 +106,9 @@ func _process(_delta: float) -> void:
 
 # if user taps the tap key it emits a signal to node.gd
 func _input(event: InputEvent) -> void:
+#	press J to get current time, use for timing kana currectly
+	if event.is_action_pressed("timing"):
+		print("Tap timed at: ", "%.4f" % $AnimationPlayer.current_animation_position)
 	if event.is_action_pressed("tap"):
 		var anything := pos_to_cell(get_local_mouse_position())
 		if gridkana.has(anything):
@@ -146,8 +151,9 @@ func incoming(kana: String, dir: float, duration: float) -> void:
 	})
 #	tween is tweening
 	var tween = note.create_tween().set_parallel(true)
+	var nothing := start_scale
 	tween.tween_property(note, "global_position", target, duration)
-	tween.tween_property(note, "scale", Vector2.ONE, duration)
+	tween.tween_method(func(t: float): note.scale = Vector2.ONE * pow(nothing, 1.0 - t), 0.0, 1.0, duration)
 	tween.chain().tween_callback(note.queue_free)
 	
 func now() -> float:
@@ -216,7 +222,7 @@ func judge_tap(kana: String) -> void:
 	for i in active_notes:
 		if i["kana"] != kana:
 			continue
-		var diff : float = t - i["hit_time"]
+		var diff : float = t - i["hit_time"] - offset_ms / 1000.0
 		var timing = absf(diff)
 #		add more zeros so the user feels better about themselves
 		if timing <= i["perfect"]:
@@ -237,7 +243,7 @@ func judge_tap(kana: String) -> void:
 func check_misses() -> void:
 	var something = now()
 	for i in active_notes.duplicate():
-		if something -i["hit_time"] > i["ok"]:
+		if something -i["hit_time"] - offset_ms / 1000.0> i["ok"]:
 #			ZERO POINTS FOR MISS >:)
 			grade(i, "Miss", 0)
 			

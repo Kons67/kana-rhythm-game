@@ -82,13 +82,139 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(6.4, 6.8),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(2.6, 3.1, 3.5, 4, 4.45, 4.84, 5.3, 6.25, 7.1, 8.1, 9, 10, 10.4, 10.84, 11.3, 11.8, 12.2, 12.7, 13.2, 13.64, 14.6, 15.57, 16, 16.5, 17.4, 17.8, 18.24, 19.2, 19.65, 20.126, 20.58, 21.03, 21.44, 21.86, 22.03, 22.34, 22.46, 22.74, 22.876, 23.126, 23.243, 23.46, 23.626, 23.96),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "values": [{
 "args": ["ち", 225.0],
 "method": &"beat"
 }, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
 "args": ["お", 45.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
+"method": &"beat"
+}, {
+"args": ["ち", 225.0],
 "method": &"beat"
 }]
 }
@@ -111,10 +237,10 @@ tracks/3/path = NodePath(".:start_scale")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(4.9),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(4.9, 8.25),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [3.0]
+"values": [2.0, 3.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -164,6 +290,7 @@ grow_vertical = 2
 script = ExtResource("1_k5l36")
 timer_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Stopwatch")
 travel_time = 0.5
+start_scale = 3.0
 note_scene = ExtResource("2_rajq7")
 spawn_distance = 200
 direction = 119.0
