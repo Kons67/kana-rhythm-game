@@ -19,6 +19,7 @@ var stored_kana : String = "あ"
 @export var note_scene: PackedScene
 @export var spawn_distance : int = 400
 @export_range(0,360, 1) var direction : float = 0
+@export var from_center : bool = false
 
 # vars for the scoring system
 signal judge(result: String, points: int)
@@ -63,10 +64,10 @@ func _ready() -> void:
 		cells[kana] = cell
 		gridkana[loop] = kana
 		max_x = maxi(max_x, loop.x)
+		#	line 67
 		max_y = maxi(max_y, loop.y)
 	size = Vector2(max_x + 1, max_y + 1) * CellSize
 #	gives each cell a kana
-#	line 67
 	for cell in $Cells.get_children():
 		cells[cell.kana] = cell
 	$AnimationPlayer.animation_started.connect(load_chart)
@@ -89,9 +90,10 @@ func set_cell_state(kana: String, s: KanaCell.State) -> void:
 		cells[kana].state = s
 
 # el test func, checks if mouse is hovering over a cell and changes the state
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	check_misses()
 	spawn_next()
+	hold_track(delta)
 #	debug for timer
 	if timer_label:
 		timer_label.text = "%.2f s" % $AnimationPlayer.current_animation_position
@@ -109,20 +111,25 @@ func _input(event: InputEvent) -> void:
 #	press J to get current time, use for timing kana currectly
 	if event.is_action_pressed("timing"):
 		print("Tap timed at: ", "%.4f" % $AnimationPlayer.current_animation_position)
+	if event.is_action_released("tap"):
+		release_hold()
 	if event.is_action_pressed("tap"):
 		var anything := pos_to_cell(get_local_mouse_position())
 		if gridkana.has(anything):
 			judge_tap(gridkana[anything])
 			cell_tapped.emit(gridkana[anything])
-	elif event.is_action_pressed("ui_accept"):
-		incoming("あ", direction, travel_time)
-# something and anything are good variable names right?q
+#	debug command, i think its Q i forgot. i dont think it works anymore
+	#elif event.is_action_pressed("ui_accept"):
+		#incoming("あ", direction, travel_time)
+		
+# something and anything are good variable names right?
 
-# functino for the next kanas coming into the kana
-func incoming(kana: String, dir: float, duration: float) -> void:
+# functino for the next kanas coming into the kana and a bunch of other stuff
+func incoming(kana: String, dir: float, duration: float, from_center: bool = false, hold: float = 0.0) -> void:
 	kana = kana.strip_edges()
 	if not cells.has(kana):
 		push_error("No cell for kana: " + kana)
+		return
 	var cell: Control = cells[kana]
 	var note = note_scene.instantiate()
 	add_child(note)
@@ -131,15 +138,20 @@ func incoming(kana: String, dir: float, duration: float) -> void:
 	var half : Vector2 = note.get_combined_minimum_size() / 2
 	note.pivot_offset = half
 #	calculates the cord of the kana incomding 
-	var angle = deg_to_rad(dir)
-	var offset = Vector2(cos(angle), sin(angle)) * spawn_distance
 	var target = cell.global_position + Vector2(CellSize, CellSize) / 2 - half
-	note.global_position = target + offset
 	note.scale = Vector2.ONE * start_scale
 #	used to check if the calculations are right
+	var angle = deg_to_rad(dir)
+	var offset = Vector2(cos(angle), sin(angle)) * spawn_distance
 	print("direction ", direction, " -> offset ", offset)
+
+	if from_center:
+		note.global_position = target
+	else:
+		note.global_position = target + offset
 	
 	var something = window_factor()
+#													<<<<<<<<<<<<<<<<<<	active notes dicitonary
 	active_notes.append({
 		"kana": kana,
 		"node": note,
@@ -147,14 +159,22 @@ func incoming(kana: String, dir: float, duration: float) -> void:
 		"perfect": perfect_ms * something / 1000,
 		"great": great_ms * something / 1000,
 		"ok": ok_ms * something / 1000,
-		"miss": miss_ms * something / 1000
+		"miss": miss_ms * something / 1000,
+		
+		"hold": hold,
+		"end_time": now() + duration + hold,
+		"end_kana": kana,
+		"holding": false,
+		"press_points": 0,
+		"on_time": 0.0
 	})
 #	tween is tweening
 	var tween = note.create_tween().set_parallel(true)
 	var nothing := start_scale
 	tween.tween_property(note, "global_position", target, duration)
 	tween.tween_method(func(t: float): note.scale = Vector2.ONE * pow(nothing, 1.0 - t), 0.0, 1.0, duration)
-	tween.chain().tween_callback(note.queue_free)
+	if hold <= 0.0:
+		tween.chain().tween_callback(note.queue_free)
 	
 func now() -> float:
 	return Time.get_ticks_msec() / 1000.0
@@ -169,7 +189,7 @@ func window_factor() -> float:
 # it calls window factor which calculates how close the user hit the kana based on the hit time
 # then it like it returns the score or smth idrk
 
-func beat(_kana: String, _dir: float) -> void:
+func beat(_kana: String, _dir: float, _from_center: bool = false, _hold: float = 0.0) -> void:
 	pass
 
 # saves the notes from animation player onto an array so spawn_next can 
@@ -191,6 +211,8 @@ func load_chart(animation: StringName) -> void:
 				"time": something.track_get_key_time(track, k),
 				"kana": args[0],
 				"dir": args[1],
+				"center": args[2] if args.size() > 2 else false,
+				"hold": args[3] if args.size() > 3 else 0.0
 			})
 	chart_notes.sort_custom(func(a, b): return a["time"] < b["time"])
 
@@ -201,7 +223,7 @@ func spawn_next() -> void:
 	var pos : float = $AnimationPlayer.current_animation_position
 	while next_note < chart_notes.size() and chart_notes[next_note]["time"] - travel_time <= pos:
 		var c = chart_notes[next_note]
-		incoming(c["kana"], c["dir"], c["time"] - pos)
+		incoming(c["kana"], c["dir"], c["time"] - pos, c["center"], c["hold"])
 		next_note += 1
 
 # shows score and grade
@@ -224,26 +246,99 @@ func judge_tap(kana: String) -> void:
 			continue
 		var diff : float = t - i["hit_time"] - offset_ms / 1000.0
 		var timing = absf(diff)
+		var result : String
+		var points : int
 #		add more zeros so the user feels better about themselves
 		if timing <= i["perfect"]:
-			grade(i, "Perfect", 300)
+			result = "Perfect"
+			points = 300
 		elif timing <= i["great"]:
-			grade(i, "Great", 100)
+			result = "Great"
+			points = 100
 		elif timing <= i["ok"]:
-			grade(i, "Good", 50)
+			result = "Ok"
+			points = 50
 		elif diff < 0 and timing <= i["miss"]:
-			grade(i, "Miss", 0)
+			result = "Miss"
+			points = 0
 		else:
 			continue
+#		if hold is set to 0 then no hold, 1 for hold
+#		this one grades hold notes
+		if i["hold"] > 0 and result != "Miss":
+			i["holding"] = true
+			i["press_points"] = points
+			score += points
+			if score_label:
+				score_label.text = "Score: %d\n%s" % [score, result]
+#		this one grades normal notes
+		else:
+			grade(i, result, points)
 #		debuggg for timing 
 		print("off by ", roundi(diff * 1000), " ms")
 		return
-		
+
+func cell_center(kana: String):
+	return cell_to_pos(chart_layout[kana]) + Vector2(CellSize, CellSize) / 2
+
+# calculates the drag score
+func hold_track(delta):
+	var something := pos_to_cell(get_local_mouse_position())
+	var anything := now()
+	for i in active_notes:
+		if not i["holding"]:
+			continue
+#		gets the value of when the note was hit divided by holding
+		var progress := clampf((anything - i["hit_time"]) / i["hold"], 0.0, 1.0)
+#		uses progress to score the user's mouse position based on the 
+#		trajectory from one kana to another, using lerp (or known as larp)
+		var point : Vector2 = cell_center(i["kana"]).lerp(cell_center(i["end_kana"]), progress)
+		if something.distance_to(point) <= CellSize / 2.0:
+			i["on_time"] += delta
+
+func release_hold() -> void:
+	var t = now()
+	for i in active_notes:
+		if not i["holding"]:
+			continue
+		var diff : float = t - i["end_time"] - offset_ms / 1000.0
+		var timing = absf(diff)
+		var result : String
+		var points : int
+#		add more zeros so the user feels better about themselves
+		if timing <= i["perfect"]:
+			result = "Perfect"
+			points = 300
+		elif timing <= i["great"]:
+			result = "Great"
+			points = 100
+		elif timing <= i["ok"]:
+			result = "Ok"
+			points = 50
+		elif diff < 0 and timing <= i["miss"]:
+			result = "Miss"
+			points = 0
+		else:
+			continue
+#		debuggg for timing 
+		print("release by ", roundi(diff * 1000), " ms")
+		finish_hold(i, result, points)
+		return
+
+func finish_hold(i: Dictionary, release_result: String, release_points: int) -> void:
+	var something := clampf(i["on_time"] / i["hold"], 0.0, 1.0)
+	var drag_points := roundi(something * 300)
+	print("on target ", roundi(something * 100), "%")
+	grade(i, release_result, drag_points + release_points)
+
 # i think this function checks misses
-func check_misses() -> void:
+func check_misses():
 	var something = now()
 	for i in active_notes.duplicate():
-		if something -i["hit_time"] - offset_ms / 1000.0> i["ok"]:
+		if i["holding"]:
+			if something - i["end_time"] - offset_ms / 1000.0 > i["ok"]:
+				finish_hold(i, "Perfect", 300)
+		if something -i["hit_time"] - offset_ms / 1000.0 > i["ok"]:
 #			ZERO POINTS FOR MISS >:)
 			grade(i, "Miss", 0)
 			
