@@ -205,7 +205,7 @@ tracks/1/keys = {
 "args": ["さ", 225.0],
 "method": &"beat"
 }, {
-"args": ["む", 225.0],
+"args": ["む", 225.0, false, 1.0, "い"],
 "method": &"beat"
 }, {
 "args": ["さ", 225.0],

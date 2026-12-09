@@ -5,12 +5,21 @@ enum State { IDLE, NEXT, NOW }
 
 var kana = ""
 var grid_position = Vector2i.ZERO
-var state: State = State.IDLE : set = set_state
+var state: State = State.IDLE:
+	set(value):
+		state = value
+		match state:
+			State.IDLE:
+				theme = idle
+			State.NOW:
+				theme = now
+			State.NEXT:
+				theme = next
+
 # all i put in themes are text changing colors and stuff
 @export var idle: Theme
 @export var next: Theme
 @export var now: Theme
-
 
 func setup(k: String, pos: Vector2i):
 	kana = k
@@ -28,3 +37,4 @@ func set_state(s: State):
 		self.theme = next
 	elif s == State.NOW:
 		self.theme = now
+		

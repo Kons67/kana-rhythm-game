@@ -6,6 +6,7 @@ extends Control
 const KANACELL = preload("uid://dbg1qbmxf15fs")
 const CellSize : int = 104
 signal cell_tapped(kana: String)
+@export var next_count : int = 3
 
 # vars for the grid and kana
 var cells := {}
@@ -89,8 +90,10 @@ func set_cell_state(kana: String, s: KanaCell.State) -> void:
 	if cells.has(kana):
 		cells[kana].state = s
 
-# el test func, checks if mouse is hovering over a cell and changes the state
+# controls all the kana appearance and kanas moving and stuff
+# yea its pretty important
 func _process(delta: float) -> void:
+	update_cell_color()
 	check_misses()
 	spawn_next()
 	hold_track(delta)
@@ -125,10 +128,25 @@ func _input(event: InputEvent) -> void:
 # something and anything are good variable names right?
 
 # functino for the next kanas coming into the kana and a bunch of other stuff
+# sorry for not organizing this gl
 @warning_ignore("shadowed_variable")
-func incoming(kana: String, dir: float, duration: float, from_center: bool = false, hold: float = 0.0) -> void:
+func incoming(kana: String, dir: float, duration: float, from_center: bool = false, hold: float = 0.0, end_kana: String = "") -> void:
 	print("hold = ", hold)
 	kana = kana.strip_edges()
+	end_kana = end_kana.strip_edges()
+	if end_kana == "":
+		end_kana = kana
+		
+	var line : Line2D = null
+	if end_kana != kana:
+#		makes the line from current kana to next kana
+		line = Line2D.new()
+		line.add_point(cell_center(kana))
+		line.add_point(cell_center(end_kana))
+		line.width = 8
+		line.default_color = Color.WHITE
+		add_child(line)
+		
 	if not cells.has(kana):
 		push_error("No cell for kana: " + kana)
 		return
@@ -138,7 +156,7 @@ func incoming(kana: String, dir: float, duration: float, from_center: bool = fal
 	note.text = kana
 #	makes the next kana centered
 	var half : Vector2 = note.get_combined_minimum_size() / 2
-	note.pivot_offset = half
+	note.pivot_offset = half 
 #	calculates the cord of the kana incomding 
 	var target = cell.global_position + Vector2(CellSize, CellSize) / 2 - half
 	note.scale = Vector2.ONE * start_scale
@@ -147,7 +165,7 @@ func incoming(kana: String, dir: float, duration: float, from_center: bool = fal
 	var offset = Vector2(cos(angle), sin(angle)) * spawn_distance
 	print("direction ", direction, " -> offset ", offset)
 
-	if from_center:
+	if from_center:   
 		note.global_position = target
 	else:
 		note.global_position = target + offset
@@ -165,7 +183,7 @@ func incoming(kana: String, dir: float, duration: float, from_center: bool = fal
 		
 		"hold": hold,
 		"end_time": now() + duration + hold,
-		"end_kana": kana,
+		"end_kana": end_kana,
 		"holding": false,
 		"press_points": 0,
 		"on_time": 0.0
@@ -191,7 +209,7 @@ func window_factor() -> float:
 # it calls window factor which calculates how close the user hit the kana based on the hit time
 # then it like it returns the score or smth idrk
 
-func beat(_kana: String, _dir: float, _from_center: bool = false, _hold: float = 0.0) -> void:
+func beat(_kana: String, _dir: float, _from_center: bool = false, _hold: float = 0.0, _end_kana: String = "") -> void:
 	pass
 
 # saves the notes from animation player onto an array so spawn_next can 
@@ -214,7 +232,8 @@ func load_chart(animation: StringName) -> void:
 				"kana": args[0],
 				"dir": args[1],
 				"center": args[2] if args.size() > 2 else false,
-				"hold": args[3] if args.size() > 3 else 0.0
+				"hold": args[3] if args.size() > 3 else 0.0,
+				"end_kana": args[4] if args.size() > 4 else ""
 			})
 	chart_notes.sort_custom(func(a, b): return a["time"] < b["time"])
 
@@ -225,7 +244,7 @@ func spawn_next() -> void:
 	var pos : float = $AnimationPlayer.current_animation_position
 	while next_note < chart_notes.size() and chart_notes[next_note]["time"] - travel_time <= pos:
 		var c = chart_notes[next_note]
-		incoming(c["kana"], c["dir"], c["time"] - pos, c["center"], c["hold"])
+		incoming(c["kana"], c["dir"], c["time"] - pos, c["center"], c["hold"], c["end_kana"])
 		next_note += 1
 
 # shows score and grade
@@ -295,6 +314,7 @@ func hold_track(delta):
 #		uses progress to score the user's mouse position based on the 
 #		trajectory from one kana to another, using lerp (or known as larp)
 		var point : Vector2 = cell_center(i["kana"]).lerp(cell_center(i["end_kana"]), progress)
+		i["node"].position = point - i["node"].pivot_offset
 		if something.distance_to(point) <= CellSize / 2.0:
 			i["on_time"] += delta
 
@@ -346,6 +366,34 @@ func check_misses():
 #			ZERO POINTS FOR MISS >:)
 			grade(i, "Miss", 0)
 			
+func note_colors() -> void:
+	for i in active_notes.size():
+		var node = active_notes[i]["node"]
+		if not is_instance_valid(node):
+			continue
+		node.modulate = Color.WHITE if i == 0 else Color(0.5, 0.5, 0.5)
+
+# update the states for kanas
+func update_cell_color() -> void:
+	var count := 0
+	var next := next_note
+	var cn = chart_notes[next]
+	for kana in cells:
+		set_cell_state(kana, KanaCell.State.IDLE)
+	for i in active_notes:
+		if count >= next_count:
+			break
+		set_cell_state(i["kana"], KanaCell.State.NEXT)
+		set_cell_state(i["end_kana"], KanaCell.State.NEXT)
+		count += 1
+	while count < next_count and next < chart_notes.size():
+		set_cell_state(cn["kana"].strip_edges(), KanaCell.State.NEXT)
+		set_cell_state(cn["end_kana"].strip_edges(), KanaCell.State.NEXT)
+		count += 1
+		next += 1
+	if gridkana.has(hovered):
+		set_cell_state(gridkana[hovered], KanaCell.State.NOW)
+	
 #func _input(event: InputEvent) -> void:
 	#if event.is_action_pressed("test"):
 		#incoming("あ")
