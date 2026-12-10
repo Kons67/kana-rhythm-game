@@ -1,5 +1,4 @@
 extends Control
-
 @export var timer_label : Label
 # chatbbt make me kana rhythm game make no mistakes
 # whyd godot make kanacell.gd this jumble but ok
@@ -19,7 +18,7 @@ var stored_kana : String = "あ"
 @export var start_scale : float = 1.0
 @export var note_scene: PackedScene
 @export var spawn_distance : int = 400
-@export_range(0,360, 1) var direction : float = 0
+@export_range(0,360, 1) var direction : float = 0.0
 @export var from_center : bool = false
 
 # vars for the scoring system
@@ -44,6 +43,9 @@ var next_note := 0
 # HOW TO CHANGE NOTE TIMING IMPORTANT!!!!!!
 @export var offset_ms := 92
 
+# vars for lyrics bar
+@export var lyric_strip : HBoxContainer
+@export var group_gap : float = 0.6
 # layout of traditional hiragana chart, i hope godot supports japanese :pray emoji:
 # i could make the one line of doom
 # later me is gonna have a fun time translating this 
@@ -93,6 +95,7 @@ func set_cell_state(kana: String, s: KanaCell.State) -> void:
 # controls all the kana appearance and kanas moving and stuff
 # yea its pretty important
 func _process(delta: float) -> void:
+	update_lyrics()
 	update_cell_color()
 	check_misses()
 	spawn_next()
@@ -186,7 +189,8 @@ func incoming(kana: String, dir: float, duration: float, from_center: bool = fal
 		"end_kana": end_kana,
 		"holding": false,
 		"press_points": 0,
-		"on_time": 0.0
+		"on_time": 0.0,
+		"line": line
 	})
 #	tween is tweening
 	var tween = note.create_tween().set_parallel(true)
@@ -236,7 +240,23 @@ func load_chart(animation: StringName) -> void:
 				"end_kana": args[4] if args.size() > 4 else ""
 			})
 	chart_notes.sort_custom(func(a, b): return a["time"] < b["time"])
-
+	#print(chart_notes)
+#	gets the kana in lyric bar
+	for child in lyric_strip.get_children():
+		child.queue_free()
+	for n in chart_notes.size():
+		var c = chart_notes[n]
+		if n > 0 and c["time"] - chart_notes[n - 1]["time"] > group_gap:
+			var spacer := Control.new()
+			spacer.custom_minimum_size.x = 40
+			lyric_strip.add_child(spacer)
+		var label := Label.new()
+		label.text = c["kana"].strip_edges()
+		lyric_strip.add_child(label)
+		c["label"] = label
+		c["index"] = n
+		chart_notes.sort_custom(func(a, b): return a["time"] < b["time"])
+		
 # takes travel time into factor and calculates it so the kana arrives on time
 func spawn_next() -> void:
 	if not $AnimationPlayer.is_playing():
@@ -304,7 +324,7 @@ func cell_center(kana: String):
 
 # calculates the drag score
 func hold_track(delta):
-	var something := pos_to_cell(get_local_mouse_position())
+	var something := get_local_mouse_position()
 	var anything := now()
 	for i in active_notes:
 		if not i["holding"]:
@@ -338,11 +358,9 @@ func release_hold() -> void:
 		elif timing <= i["ok"]:
 			result = "Ok"
 			points = 50
-		elif diff < 0 and timing <= i["miss"]:
+		else:
 			result = "Miss"
 			points = 0
-		else:
-			continue
 #		debuggg for timing 
 		print("release by ", roundi(diff * 1000), " ms")
 		finish_hold(i, result, points)
@@ -377,7 +395,6 @@ func note_colors() -> void:
 func update_cell_color() -> void:
 	var count := 0
 	var next := next_note
-	var cn = chart_notes[next]
 	for kana in cells:
 		set_cell_state(kana, KanaCell.State.IDLE)
 	for i in active_notes:
@@ -387,13 +404,46 @@ func update_cell_color() -> void:
 		set_cell_state(i["end_kana"], KanaCell.State.NEXT)
 		count += 1
 	while count < next_count and next < chart_notes.size():
+		var cn = chart_notes[next]
 		set_cell_state(cn["kana"].strip_edges(), KanaCell.State.NEXT)
 		set_cell_state(cn["end_kana"].strip_edges(), KanaCell.State.NEXT)
 		count += 1
 		next += 1
 	if gridkana.has(hovered):
 		set_cell_state(gridkana[hovered], KanaCell.State.NOW)
-	
+
+func current_index() -> int:
+	if chart_notes.is_empty():
+		return 0
+	var something := next_note
+	if not active_notes.is_empty():
+		var first: int = active_notes[0].get("index", -1)
+		if first != -1:
+			something = first
+	return mini(something, chart_notes.size() - 1)
+
+func update_lyrics() -> void:
+#	vars
+	var index = current_index()
+	var pos: float = $AnimationPlayer.current_animation_position
+	var prev = chart_notes[index - 1]
+	var curr = chart_notes[index]
+	var variable := label_center(curr["label"])
+	if index > 0:
+		var prev_time: float = prev["time"]
+		var curr_time: float = curr["time"]
+		var progress: float = 1.0
+		if curr_time > prev_time:
+			progress = clampf((pos - prev_time) / (curr_time - prev_time), 0.0, 1.0)
+		variable = lerpf(label_center(prev["label"]), variable, progress)
+	var anything: float = lyric_strip.get_parent().size.x / 3
+	lyric_strip.position.x = anything - variable
+
+
+func label_center(label: Label) -> float:
+	if not is_instance_valid(label):
+		return 0.0
+	return label.position.x + label.size.x / 2
 #func _input(event: InputEvent) -> void:
 	#if event.is_action_pressed("test"):
 		#incoming("あ")
