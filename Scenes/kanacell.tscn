@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dbg1qbmxf15fs"]
 
-[ext_resource type="Theme" uid="uid://cbafbl1xogqyo" path="res://idle.tres" id="1_7v34d"]
-[ext_resource type="Script" uid="uid://cfyvjjcew4s0h" path="res://kanacell.gd" id="1_hkdiw"]
-[ext_resource type="Theme" uid="uid://dlvxkkuxt3sx5" path="res://next.tres" id="3_idgl3"]
-[ext_resource type="Theme" uid="uid://bbg5351h4muvd" path="res://now.tres" id="4_52o1b"]
+[ext_resource type="Theme" uid="uid://cbafbl1xogqyo" path="res://Assets/Themes/idle.tres" id="1_lfcqm"]
+[ext_resource type="Script" uid="uid://cfyvjjcew4s0h" path="res://Scenes/kanacell.gd" id="2_hfw6x"]
+[ext_resource type="Theme" uid="uid://dlvxkkuxt3sx5" path="res://Assets/Themes/next.tres" id="3_hfw6x"]
+[ext_resource type="Theme" uid="uid://bbg5351h4muvd" path="res://Assets/Themes/now.tres" id="4_57usj"]
 
 [node name="KanaCell" type="Control" unique_id=743059161]
 custom_minimum_size = Vector2(64, 64)
@@ -16,11 +16,11 @@ offset_bottom = -1016.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme = ExtResource("1_7v34d")
-script = ExtResource("1_hkdiw")
-idle = ExtResource("1_7v34d")
-next = ExtResource("3_idgl3")
-now = ExtResource("4_52o1b")
+theme = ExtResource("1_lfcqm")
+script = ExtResource("2_hfw6x")
+idle = ExtResource("1_lfcqm")
+next = ExtResource("3_hfw6x")
+now = ExtResource("4_57usj")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1249310430]
 layout_mode = 1

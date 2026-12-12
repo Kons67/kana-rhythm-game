@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dtey75w1t8xbb"]
+
+[ext_resource type="Script" uid="uid://nrm5s03mtl3t" path="res://Scenes/settings_menu.gd" id="1_8ef0u"]
+[ext_resource type="Theme" uid="uid://4clb7c7nw8t1" path="res://Assets/Themes/normaltexttheme.tres" id="2_8ef0u"]
+
+[node name="SettingsMenu" type="Control" unique_id=700815415]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8ef0u")
+
+[node name="Label" type="Label" parent="." unique_id=863618988]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Label" unique_id=22982672]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Label/MarginContainer" unique_id=2132659964]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Label/MarginContainer/VBoxContainer" unique_id=1140936370]
+layout_mode = 2
+theme = ExtResource("2_8ef0u")
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="MainMenu" type="Button" parent="Label/MarginContainer/VBoxContainer" unique_id=1847253648]
+layout_mode = 2
+theme = ExtResource("2_8ef0u")
+theme_override_font_sizes/font_size = 64
+text = "Return Home"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Label/MarginContainer" unique_id=225679627]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Label/MarginContainer/HBoxContainer" unique_id=1555715802]
+layout_mode = 2
+theme = ExtResource("2_8ef0u")
+text = "button"
+
+[connection signal="pressed" from="Label/MarginContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

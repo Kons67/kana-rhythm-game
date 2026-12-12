@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://4clb7c7nw8t1"]
+
+[resource]
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/constants/outline_size = 2
+Button/font_sizes/font_size = 32
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 84

@@ -43,9 +43,15 @@ var next_note := 0
 # HOW TO CHANGE NOTE TIMING IMPORTANT!!!!!!
 @export var offset_ms := 92
 
-# vars for lyrics bar
+# vars for lyrics bar and stuff
 @export var lyric_strip : HBoxContainer
 @export var group_gap : float = 0.6
+var lyric_next: int = 0
+@export var lyric_past_color : Color = Color()
+@export var lyric_curr_color : Color = Color(1.0, 1.0, 1.0, 1.0)
+@export var lyric_next_color : Color = Color("b0c400c6")
+@export var lyric_ahead_color : Color = Color(1, 1, 1, 0.5)
+
 # layout of traditional hiragana chart, i hope godot supports japanese :pray emoji:
 # i could make the one line of doom
 # later me is gonna have a fun time translating this 
@@ -58,6 +64,7 @@ var chart_layout := {
 func _ready() -> void:
 	var max_x : int = 0
 	var max_y : int = 0
+#	line 67
 	for kana in chart_layout:
 		var loop: Vector2i = chart_layout[kana]
 		var cell: KanaCell = KANACELL.instantiate()
@@ -67,7 +74,6 @@ func _ready() -> void:
 		cells[kana] = cell
 		gridkana[loop] = kana
 		max_x = maxi(max_x, loop.x)
-		#	line 67
 		max_y = maxi(max_y, loop.y)
 	size = Vector2(max_x + 1, max_y + 1) * CellSize
 #	gives each cell a kana
@@ -78,7 +84,7 @@ func _ready() -> void:
 		load_chart($AnimationPlayer.current_animation)
 	if score_label:
 		score_label.text = "Score: 0"
-
+	print("score label: ", score_label, " text: ", score_label.text if score_label	 else "none")
 # transforms the vector 2 cords from chart layout to pixels
 func cell_to_pos(loop: Vector2i) -> Vector2:
 	return Vector2(loop) * CellSize
@@ -96,6 +102,7 @@ func set_cell_state(kana: String, s: KanaCell.State) -> void:
 # yea its pretty important
 func _process(delta: float) -> void:
 	update_lyrics()
+	update_colors()
 	update_cell_color()
 	check_misses()
 	spawn_next()
@@ -224,6 +231,7 @@ func load_chart(animation: StringName) -> void:
 	var something : Animation = $AnimationPlayer.get_animation(animation)
 	chart_notes.clear()
 	next_note = 0
+	lyric_next = 0
 	for track in something.get_track_count():
 		if something.track_get_type(track) != Animation.TYPE_METHOD:
 			continue
@@ -251,6 +259,7 @@ func load_chart(animation: StringName) -> void:
 			spacer.custom_minimum_size.x = 40
 			lyric_strip.add_child(spacer)
 		var label := Label.new()
+		label.add_theme_font_size_override("font_size", 64)
 		label.text = c["kana"].strip_edges()
 		lyric_strip.add_child(label)
 		c["label"] = label
@@ -392,6 +401,7 @@ func note_colors() -> void:
 		node.modulate = Color.WHITE if i == 0 else Color(0.5, 0.5, 0.5)
 
 # update the states for kanas
+# see kanacell.gd for the themes and the themes in file folder
 func update_cell_color() -> void:
 	var count := 0
 	var next := next_note
@@ -412,6 +422,7 @@ func update_cell_color() -> void:
 	if gridkana.has(hovered):
 		set_cell_state(gridkana[hovered], KanaCell.State.NOW)
 
+# gets the current note
 func current_index() -> int:
 	if chart_notes.is_empty():
 		return 0
@@ -422,23 +433,52 @@ func current_index() -> int:
 			something = first
 	return mini(something, chart_notes.size() - 1)
 
+# makes the lyrics bar
 func update_lyrics() -> void:
 #	vars
-	var index = current_index()
+	if chart_notes.is_empty() or lyric_strip == null:
+		return
 	var pos: float = $AnimationPlayer.current_animation_position
-	var prev = chart_notes[index - 1]
+	var index = mini(lyric_next, chart_notes.size() - 1)
 	var curr = chart_notes[index]
 	var variable := label_center(curr["label"])
-	if index > 0:
-		var prev_time: float = prev["time"]
+#	what this does is basically while there is still a next kana and time left on the song
+#	add 1 to the kana counter
+	while lyric_next < chart_notes.size() and chart_notes[lyric_next]["time"] <= pos:
+		lyric_next += 1
+#	if there are kana and the song isnt over move the bar
+	if index > 0 and lyric_next < chart_notes.size():
+		var prev = chart_notes[index - 1] 
 		var curr_time: float = curr["time"]
+		var start: float = prev["time"] + prev["hold"]
+		start = maxf(start, curr_time - group_gap)
 		var progress: float = 1.0
-		if curr_time > prev_time:
-			progress = clampf((pos - prev_time) / (curr_time - prev_time), 0.0, 1.0)
+		if curr_time > start:
+			progress = clampf((pos - start) / (curr_time - start), 0.0, 1.0)
+#			larp
 		variable = lerpf(label_center(prev["label"]), variable, progress)
 	var anything: float = lyric_strip.get_parent().size.x / 3
 	lyric_strip.position.x = anything - variable
 
+# updates the colors for the lyric bar kana
+func update_colors() -> void:
+	if chart_notes.is_empty() or lyric_strip == null:
+		return
+	var index := mini(lyric_next, chart_notes.size() - 1)
+	for n in chart_notes.size():
+		var label = chart_notes[n]["label"]
+		if not is_instance_valid(label):
+			continue
+		var color : Color
+		if n < index:
+			color = lyric_past_color
+		elif n == index:
+			color = lyric_curr_color
+		elif n <= index + next_count:
+			color = lyric_next_color
+		else:
+			color = lyric_ahead_color
+		label.modulate = color
 
 func label_center(label: Label) -> float:
 	if not is_instance_valid(label):

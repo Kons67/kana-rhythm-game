@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bui7sgb5l4h17"]
+
+[ext_resource type="Script" uid="uid://dahlpjinpsp7g" path="res://Scenes/level_select.gd" id="1_nkys2"]
+[ext_resource type="Theme" uid="uid://4clb7c7nw8t1" path="res://Assets/Themes/normaltexttheme.tres" id="2_nkys2"]
+
+[node name="LevelSelect" type="Control" unique_id=633731625]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nkys2")
+
+[node name="Label" type="Label" parent="." unique_id=799525907]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=905612797]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 180
+theme_override_constants/margin_top = 180
+theme_override_constants/margin_right = 180
+theme_override_constants/margin_bottom = 180
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1610603841]
+layout_mode = 2
+
+[node name="MainMenu" type="Button" parent="MarginContainer/VBoxContainer" unique_id=255627263]
+layout_mode = 2
+theme = ExtResource("2_nkys2")
+text = "Return Home"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1259605486]
+layout_mode = 2
+
+[node name="YoungLevel" type="Button" parent="MarginContainer/HBoxContainer" unique_id=89059531]
+layout_mode = 2
+theme = ExtResource("2_nkys2")
+text = "Young Girl A
+siinamota"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainMenu" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/YoungLevel" to="." method="_on_young_level_pressed"]

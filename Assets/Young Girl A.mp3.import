@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://wq1oqjc0yvht"
+path="res://.godot/imported/Young Girl A.mp3-8d95066e00f76a46c2decd924bc0dff6.mp3str"
+
+[deps]
+
+source_file="res://Assets/Young Girl A.mp3"
+dest_files=["res://.godot/imported/Young Girl A.mp3-8d95066e00f76a46c2decd924bc0dff6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

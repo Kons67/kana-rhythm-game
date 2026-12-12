@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://btnaa8db8ou26"]
 
-[ext_resource type="Script" uid="uid://dmls46u6m7fnt" path="res://parent_chart.gd" id="1_k5l36"]
-[ext_resource type="AudioStream" uid="uid://wq1oqjc0yvht" path="res://Young Girl A.mp3" id="2_68coh"]
-[ext_resource type="PackedScene" uid="uid://dousrsr2wrg6o" path="res://note.tscn" id="2_rajq7"]
-[ext_resource type="Script" uid="uid://bwku1lcioq61b" path="res://stopwatch.gd" id="4_fb0bx"]
+[ext_resource type="Script" uid="uid://dmls46u6m7fnt" path="res://Scenes/parent_chart.gd" id="1_ag8nt"]
+[ext_resource type="PackedScene" uid="uid://dousrsr2wrg6o" path="res://Scenes/note.tscn" id="2_vl247"]
+[ext_resource type="AudioStream" uid="uid://wq1oqjc0yvht" path="res://Assets/Young Girl A.mp3" id="3_qqu4k"]
+[ext_resource type="Script" uid="uid://bwku1lcioq61b" path="res://Scenes/stopwatch.gd" id="4_ag8nt"]
+[ext_resource type="Texture2D" uid="uid://dsgllaiopo1ot" path="res://Assets/youngigrl.jpg" id="5_82uiw"]
 
 [sub_resource type="Animation" id="Animation_fb0bx"]
 length = 0.001
@@ -82,7 +83,7 @@ tracks/0/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 52.08519,
-"stream": ExtResource("2_68coh")
+"stream": ExtResource("3_qqu4k")
 }],
 "times": PackedFloat32Array(0)
 }
@@ -302,7 +303,10 @@ Label/colors/font_color = Color(1, 1, 1, 1)
 Label/font_sizes/font_size = 48
 
 [sub_resource type="Theme" id="Theme_fb0bx"]
+default_font_size = 64
 Label/colors/font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Theme" id="Theme_qu7gn"]
 
 [node name="Chart" type="Control" unique_id=1135900024 node_paths=PackedStringArray("timer_label", "score_label", "lyric_strip")]
 layout_mode = 3
@@ -312,11 +316,11 @@ offset_top = 300.0
 offset_right = 470.0
 offset_bottom = 300.0
 scale = Vector2(1.25, 1.25)
-script = ExtResource("1_k5l36")
+script = ExtResource("1_ag8nt")
 timer_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Stopwatch")
 travel_time = 0.5
 start_scale = 3.0
-note_scene = ExtResource("2_rajq7")
+note_scene = ExtResource("2_vl247")
 spawn_distance = 200
 direction = 119.0
 score_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Score")
@@ -352,6 +356,9 @@ theme_override_constants/margin_bottom = 10
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1071383872]
 layout_mode = 2
 size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 50)
+offset_transform_visual_only = false
 
 [node name="Control" type="Control" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=1013524897]
 clip_contents = true
@@ -361,11 +368,39 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Score" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=179565793]
+top_level = true
 layout_mode = 2
 theme = SubResource("Theme_fb0bx")
-horizontal_alignment = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
 
 [node name="Stopwatch" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1194090171]
 layout_mode = 2
 horizontal_alignment = 2
-script = ExtResource("4_fb0bx")
+script = ExtResource("4_ag8nt")
+
+[node name="UI" type="Panel" parent="." unique_id=68152387]
+self_modulate = Color(0, 0, 0, 1)
+light_mask = 0
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_qu7gn")
+
+[node name="CoverArt" type="Sprite2D" parent="UI" unique_id=1218564805]
+position = Vector2(-171.2, 163.19998)
+scale = Vector2(0.5499999, 0.5499999)
+texture = ExtResource("5_82uiw")
+
+[node name="SongDetail" type="Label" parent="UI" unique_id=625125738]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -332.0
+offset_top = 316.8
+offset_right = -145.0
+offset_bottom = 339.8
+grow_horizontal = 2
+scale = Vector2(1.5, 1.5)
+text = "Young Girl A - Siinamota"

@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="kanagame"
-run/main_scene="uid://brm8lnt1epk2t"
+run/main_scene="uid://cgcpvtfh668f0"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+config/icon="res://Assets/icon.svg"
 
 [display]
 
