@@ -141,6 +141,7 @@ func _input(event: InputEvent) -> void:
 # sorry for not organizing this gl
 @warning_ignore("shadowed_variable")
 func incoming(kana: String, dir: float, duration: float, from_center: bool = false, hold: float = 0.0, end_kana: String = "") -> void:
+#	debug for holding
 	print("hold = ", hold)
 	kana = kana.strip_edges()
 	end_kana = end_kana.strip_edges()
