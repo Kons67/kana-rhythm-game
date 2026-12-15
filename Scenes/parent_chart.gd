@@ -36,6 +36,7 @@ const REF_SPAWN_DISTANCE : float = 400
 # notes and score and shit
 var active_notes : Array = []
 var score : int = 0
+var combo : int = 0
 
 # variables for kana timing
 var chart_notes : Array = []
@@ -121,7 +122,7 @@ func _process(delta: float) -> void:
 
 # if user taps the tap key it emits a signal to node.gd
 func _input(event: InputEvent) -> void:
-#	press J to get current time, use for timing kana currectly
+#	j for ccurent time, use for timing kana currectly
 	if event.is_action_pressed("timing"):
 		print("Tap timed at: ", "%.4f" % $AnimationPlayer.current_animation_position)
 	if event.is_action_released("tap"):

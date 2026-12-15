@@ -12,42 +12,42 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_nkys2")
 
-[node name="Label" type="Label" parent="." unique_id=799525907]
-layout_mode = 1
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1313640450]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=909639161]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=905612797]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 180
-theme_override_constants/margin_top = 180
-theme_override_constants/margin_right = 180
-theme_override_constants/margin_bottom = 180
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1610603841]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 84.0
+offset_right = 1739.0
+offset_bottom = 804.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1610603841]
+[node name="MainMenu" type="Button" parent="VBoxContainer" unique_id=255627263]
 layout_mode = 2
-
-[node name="MainMenu" type="Button" parent="MarginContainer/VBoxContainer" unique_id=255627263]
-layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("2_nkys2")
 text = "Return Home"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1259605486]
-layout_mode = 2
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1259605486]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 180.0
+offset_right = 1740.0
+offset_bottom = 900.0
 
-[node name="YoungLevel" type="Button" parent="MarginContainer/HBoxContainer" unique_id=89059531]
+[node name="YoungLevel" type="Button" parent="HBoxContainer" unique_id=89059531]
 layout_mode = 2
 theme = ExtResource("2_nkys2")
 text = "Young Girl A
 siinamota"
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/MainMenu" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer/YoungLevel" to="." method="_on_young_level_pressed"]
+[connection signal="pressed" from="VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="HBoxContainer/YoungLevel" to="." method="_on_young_level_pressed"]
