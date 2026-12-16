@@ -1,5 +1,6 @@
 extends Control
 @export var timer_label : Label
+# theres probably a lot of debug commands here that i forgot to delete oh well
 # chatbbt make me kana rhythm game make no mistakes
 # whyd godot make kanacell.gd this jumble but ok
 const KANACELL = preload("uid://dbg1qbmxf15fs")
@@ -43,7 +44,6 @@ var chart_notes : Array = []
 var next_note := 0
 # HOW TO CHANGE NOTE TIMING IMPORTANT!!!!!!
 @export var offset_ms := 92
-
 # vars for lyrics bar and stuff
 @export var lyric_strip : HBoxContainer
 @export var group_gap : float = 0.6
@@ -53,6 +53,9 @@ var lyric_next: int = 0
 @export var lyric_next_color : Color = Color("b0c400c6")
 @export var lyric_ahead_color : Color = Color(1, 1, 1, 0.5)
 
+func _on_home_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+
 # layout of traditional hiragana chart, i hope godot supports japanese :pray emoji:
 # i could make the one line of doom
 # later me is gonna have a fun time translating this 
@@ -60,12 +63,12 @@ var lyric_next: int = 0
 var chart_layout := {
 	"あ": Vector2i(9, 0), "い": Vector2i(9, 1), "う": Vector2i(9, 2), "え": Vector2i(9, 3), "お": Vector2i(9, 4), "か": Vector2i(8, 0), "き": Vector2i(8, 1), "く": Vector2i(8, 2), "け": Vector2i(8, 3), "こ": Vector2i(8, 4), "さ": Vector2i(7, 0), "し": Vector2i(7, 1), "す": Vector2i(7, 2), "せ": Vector2i(7, 3), "そ": Vector2i(7, 4), "た": Vector2i(6, 0), "ち": Vector2i(6, 1), "つ": Vector2i(6, 2), "て": Vector2i(6, 3), "と": Vector2i(6, 4), "な": Vector2i(5, 0), "に": Vector2i(5, 1), "ぬ": Vector2i(5, 2), "ね": Vector2i(5, 3), "の": Vector2i(5, 4), "は": Vector2i(4, 0), "ひ": Vector2i(4, 1), "ふ": Vector2i(4, 2), "へ": Vector2i(4, 3), "ほ": Vector2i(4, 4), "ま": Vector2i(3, 0), "み": Vector2i(3, 1), "む": Vector2i(3, 2), "め": Vector2i(3, 3), "も": Vector2i(3, 4), "や": Vector2i(2, 0), "ゆ": Vector2i(2, 2), "よ": Vector2i(2, 4), "ら": Vector2i(1, 0), "り": Vector2i(1, 1), "る": Vector2i(1, 2), "れ": Vector2i(1, 3), "ろ": Vector2i(1, 4), "わ": Vector2i(0, 1), "ん": Vector2i(0, 2), "を": Vector2i(0, 3)
 }
+# line 67
 
 # big ahh function makes the grid outline and kana positions
 func _ready() -> void:
 	var max_x : int = 0
 	var max_y : int = 0
-#	line 67
 	for kana in chart_layout:
 		var loop: Vector2i = chart_layout[kana]
 		var cell: KanaCell = KANACELL.instantiate()
@@ -234,6 +237,7 @@ func load_chart(animation: StringName) -> void:
 	chart_notes.clear()
 	next_note = 0
 	lyric_next = 0
+	combo = 0
 	for track in something.get_track_count():
 		if something.track_get_type(track) != Animation.TYPE_METHOD:
 			continue
@@ -266,7 +270,6 @@ func load_chart(animation: StringName) -> void:
 		lyric_strip.add_child(label)
 		c["label"] = label
 		c["index"] = n
-		chart_notes.sort_custom(func(a, b): return a["time"] < b["time"])
 		
 # takes travel time into factor and calculates it so the kana arrives on time
 func spawn_next() -> void:
@@ -285,6 +288,12 @@ func grade(i: Dictionary, result: String, points: int) -> void:
 	active_notes.erase(i)
 	if is_instance_valid(i["node"]):
 		i["node"].queue_free()
+	if is_instance_valid(i.get("line")):
+		i["line"].queue_free()
+	if result == "Miss" or result == "Ok":
+		combo = 0
+	elif result == "Perfect" or result == "Great":
+		combo += 1
 	score += points
 	if score_label:
 		score_label.text = "Score: %d\n%s" % [score, result]
@@ -294,7 +303,7 @@ func grade(i: Dictionary, result: String, points: int) -> void:
 func judge_tap(kana: String) -> void:
 	var t = now()
 	for i in active_notes:
-		if i["kana"] != kana:
+		if i["kana"] != kana or i["holding"]:
 			continue
 		var diff : float = t - i["hit_time"] - offset_ms / 1000.0
 		var timing = absf(diff)
@@ -389,6 +398,7 @@ func check_misses():
 	for i in active_notes.duplicate():
 		if i["holding"]:
 			if something - i["end_time"] - offset_ms / 1000.0 > i["ok"]:
+				
 				finish_hold(i, "Perfect", 300)
 			continue
 		if something -i["hit_time"] - offset_ms / 1000.0 > i["ok"]:
@@ -441,13 +451,13 @@ func update_lyrics() -> void:
 	if chart_notes.is_empty() or lyric_strip == null:
 		return
 	var pos: float = $AnimationPlayer.current_animation_position
-	var index = mini(lyric_next, chart_notes.size() - 1)
-	var curr = chart_notes[index]
-	var variable := label_center(curr["label"])
 #	what this does is basically while there is still a next kana and time left on the song
 #	add 1 to the kana counter
 	while lyric_next < chart_notes.size() and chart_notes[lyric_next]["time"] <= pos:
 		lyric_next += 1
+	var index = mini(lyric_next, chart_notes.size() - 1)
+	var curr = chart_notes[index]
+	var variable := label_center(curr["label"])
 #	if there are kana and the song isnt over move the bar
 	if index > 0 and lyric_next < chart_notes.size():
 		var prev = chart_notes[index - 1] 

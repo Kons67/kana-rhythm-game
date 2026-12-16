@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://wq1oqjc0yvht" path="res://Assets/Young Girl A.mp3" id="3_qqu4k"]
 [ext_resource type="Script" uid="uid://bwku1lcioq61b" path="res://Scenes/stopwatch.gd" id="4_ag8nt"]
 [ext_resource type="Texture2D" uid="uid://dsgllaiopo1ot" path="res://Assets/youngigrl.jpg" id="5_82uiw"]
+[ext_resource type="Theme" uid="uid://4clb7c7nw8t1" path="res://Assets/Themes/normaltexttheme.tres" id="6_vl247"]
 
 [sub_resource type="Animation" id="Animation_fb0bx"]
 length = 0.001
@@ -326,6 +327,15 @@ direction = 119.0
 score_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Score")
 lyric_strip = NodePath("CanvasLayer/MarginContainer/HBoxContainer")
 
+[node name="HomeButton" type="Button" parent="." unique_id=2035042155]
+layout_mode = 0
+offset_left = -279.99994
+offset_top = -44.800003
+offset_right = -64.99994
+offset_bottom = 8.199997
+theme = ExtResource("6_vl247")
+text = "Return Home"
+
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=939191043]
 layer = -1
 
@@ -358,6 +368,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = SubResource("Theme_u6b15")
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
@@ -377,6 +388,7 @@ layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1655520844]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Score" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=179565793]
 top_level = true
@@ -415,3 +427,5 @@ offset_bottom = 339.8
 grow_horizontal = 2
 scale = Vector2(1.5, 1.5)
 text = "Young Girl A - Siinamota"
+
+[connection signal="pressed" from="HomeButton" to="." method="_on_home_button_pressed"]
