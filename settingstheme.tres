@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://2512ot71mfsj"]
+
+[resource]
+Button/constants/h_separation = 4
+Button/font_sizes/font_size = 33
+Label/font_sizes/font_size = 42

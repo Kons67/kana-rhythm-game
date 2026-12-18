@@ -296,20 +296,21 @@ func grade(i: Dictionary, result: String, points: int) -> void:
 	elif result == "Perfect" or result == "Great":
 		combo += 1
 		
-#	combo label
-	var combo_text := Label.new()
-	combo_text.text = str(combo)
-	add_child(combo_text)
-	combo_text.add_theme_font_size_override("font_size", 64)
-	var tung : Vector2 = cell_center(i["end_kana"])
-	@warning_ignore("integer_division")
-	tung = tung - Vector2(0, CellSize / 2)
-	var tungtung : Vector2 = combo_text.get_combined_minimum_size() / 2
-	var tungtungtung = combo_text.create_tween().set_parallel(true)
-	combo_text.position = tung - tungtung
-	tungtungtung.tween_property(combo_text, "position", combo_text.position - Vector2(0, 30), 0.5)
-	tungtungtung.tween_property(combo_text, "modulate:a", 0.0, 0.5)
-	tungtungtung.chain().tween_callback(combo_text.queue_free)
+#	the entire combo code
+	if combo > 0:
+		var combo_text := Label.new()
+		combo_text.text = str(combo)
+		add_child(combo_text)
+		combo_text.add_theme_font_size_override("font_size", 64)
+		var tung : Vector2 = cell_center(i["end_kana"])
+		@warning_ignore("integer_division")
+		tung = tung - Vector2(0, CellSize / 2)
+		var tungtung : Vector2 = combo_text.get_combined_minimum_size() / 2
+		var tungtungtung = combo_text.create_tween().set_parallel(true)
+		combo_text.position = tung - tungtung
+		tungtungtung.tween_property(combo_text, "position", combo_text.position - Vector2(0, 50), 0.5)
+		tungtungtung.tween_property(combo_text, "modulate:a", 0.0, 0.5)
+		tungtungtung.chain().tween_callback(combo_text.queue_free)
 	
 	score += points
 	if score_label:
