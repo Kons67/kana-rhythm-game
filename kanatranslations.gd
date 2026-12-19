@@ -1,14 +1,24 @@
 extends Node
 
 enum KanaStyle { HIRAGANA, ROMAJI, BOTH }
+enum LyricStyle { HIRAGANA, ROMAJI, BOTH, TRANSLATION }
 signal kana_style_changed
+signal lyric_style_changed
+
 var kana_style = KanaStyle:
 	set(value):
 		kana_style = value
 		kana_style_changed.emit()
 		print(kana_style)
 
+var lyric_style = LyricStyle:
+	set(value):
+		lyric_style = value
+		lyric_style_changed.emit()
+		print(lyric_style)
+
 # big dictionary incoming
+# no line of doom this time
 const ROMAJITRANSLATION := {
 	"あ": "a", "い": "i", "う": "u", "え": "e", "お": "o", 
 	"か": "ka", "き": "ki", "く": "ku", "け": "ke", "こ": "ko", 

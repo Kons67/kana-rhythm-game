@@ -259,4 +259,8 @@ text = "Return Home"
 [connection signal="pressed" from="LanguageContainer/KanaStyleOptions/Hiragana" to="." method="_on_hiragana_pressed"]
 [connection signal="pressed" from="LanguageContainer/KanaStyleOptions/Romaji" to="." method="_on_romaji_pressed"]
 [connection signal="pressed" from="LanguageContainer/KanaStyleOptions/Both" to="." method="_on_both_pressed"]
+[connection signal="pressed" from="LanguageContainer/LyricBarOptions/LyricHiragana" to="." method="_on_lyric_hiragana_pressed"]
+[connection signal="pressed" from="LanguageContainer/LyricBarOptions/LyricRomaji" to="." method="_on_lyric_romaji_pressed"]
+[connection signal="pressed" from="LanguageContainer/LyricBarOptions/LyricBoth" to="." method="_on_lyric_both_pressed"]
+[connection signal="pressed" from="LanguageContainer/LyricBarOptions/LyricTranslation" to="." method="_on_lyric_translation_pressed"]
 [connection signal="pressed" from="TitleContainer/MainMenu" to="." method="_on_main_menu_pressed"]
