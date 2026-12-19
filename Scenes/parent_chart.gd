@@ -70,7 +70,6 @@ var chart_layout := {
 # line 67
 # big ahh function makes the grid outline and kana positions
 func _ready() -> void:
-	refresh()
 	var max_x : int = 0
 	var max_y : int = 0
 	for kana in chart_layout:
@@ -127,7 +126,7 @@ func _process(delta: float) -> void:
 	if gridkana.has(something):
 		set_cell_state(gridkana[something], KanaCell.State.NOW)
 
-# if user taps the tap key it emits a signal to node.gd
+# debug function for timing and testing kana
 func _input(event: InputEvent) -> void:
 #	j for ccurent time, use for timing kana currectly
 	if event.is_action_pressed("timing"):
@@ -520,8 +519,7 @@ func label_center(label: Label) -> float:
 		return 0.0
 	return label.position.x + label.size.x / 2
 	
-func refresh() -> void:
-	if 
+
 #func _input(event: InputEvent) -> void:
 	#if event.is_action_pressed("test"):
 		#incoming("あ")

@@ -316,7 +316,6 @@ offset_right = 470.0
 offset_bottom = 300.0
 scale = Vector2(1.25, 1.25)
 script = ExtResource("1_ag8nt")
-timer_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Stopwatch")
 next_count = null
 travel_time = 0.5
 start_scale = 3.0
@@ -327,14 +326,16 @@ perfect_ms = null
 great_ms = null
 ok_ms = null
 miss_ms = null
-score_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Score")
 offset_ms = null
-lyric_strip = NodePath("CanvasLayer/MarginContainer/HBoxContainer")
 group_gap = null
 lyric_past_color = null
 lyric_curr_color = null
 lyric_next_color = null
 lyric_ahead_color = null
+timer_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Stopwatch")
+score_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Score")
+lyric_strip = NodePath("CanvasLayer/MarginContainer/HBoxContainer")
+from_center = false
 
 [node name="HomeButton" type="Button" parent="." unique_id=2035042155]
 layout_mode = 0
