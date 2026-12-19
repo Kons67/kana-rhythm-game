@@ -53,6 +53,9 @@ var lyric_next: int = 0
 @export var lyric_next_color : Color = Color("b0c400c6")
 @export var lyric_ahead_color : Color = Color(1, 1, 1, 0.5)
 
+# translations
+@onready var JPLabel: Label = %JPLabel
+@onready var RomajiLabel: Label = %RomajiLabel
 func _on_home_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 
@@ -67,6 +70,7 @@ var chart_layout := {
 # line 67
 # big ahh function makes the grid outline and kana positions
 func _ready() -> void:
+	refresh()
 	var max_x : int = 0
 	var max_y : int = 0
 	for kana in chart_layout:
@@ -515,6 +519,9 @@ func label_center(label: Label) -> float:
 	if not is_instance_valid(label):
 		return 0.0
 	return label.position.x + label.size.x / 2
+	
+func refresh() -> void:
+	if 
 #func _input(event: InputEvent) -> void:
 	#if event.is_action_pressed("test"):
 		#incoming("あ")

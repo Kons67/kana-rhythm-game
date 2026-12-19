@@ -37,6 +37,7 @@ theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 100
 
 [node name="LanguageContainer" type="VBoxContainer" parent="." unique_id=1956450954]
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 0
 offset_left = 141.0
 offset_top = 393.0
@@ -59,8 +60,9 @@ text = "Kana Style"
 [node name="KanaStyleOptions" type="HBoxContainer" parent="LanguageContainer" unique_id=431154358]
 layout_mode = 2
 theme = ExtResource("2_7y5a0")
+theme_override_constants/separation = 8
 
-[node name="Hiragna" type="Button" parent="LanguageContainer/KanaStyleOptions" unique_id=1543156170]
+[node name="Hiragana" type="Button" parent="LanguageContainer/KanaStyleOptions" unique_id=1543156170]
 layout_mode = 2
 text = "Hiragana"
 
@@ -77,9 +79,11 @@ layout_mode = 2
 theme = ExtResource("2_7y5a0")
 text = "Lyric Bar"
 
-[node name="LyricBarOptions" type="HBoxContainer" parent="LanguageContainer" unique_id=1623746445]
+[node name="LyricBarOptions" type="HFlowContainer" parent="LanguageContainer" unique_id=222405211]
 layout_mode = 2
 theme = ExtResource("2_7y5a0")
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 12
 
 [node name="LyricHiragana" type="Button" parent="LanguageContainer/LyricBarOptions" unique_id=1523405275]
 layout_mode = 2
@@ -156,7 +160,7 @@ text = "Colors"
 layout_mode = 0
 offset_left = 1360.0
 offset_top = 393.0
-offset_right = 1780.0
+offset_right = 1828.0
 offset_bottom = 553.0
 theme = ExtResource("2_7y5a0")
 theme_override_constants/separation = 12
@@ -165,6 +169,7 @@ theme_override_constants/separation = 12
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "Audio"
+horizontal_alignment = 1
 
 [node name="HitSound" type="Button" parent="AudioContainer" unique_id=855181263]
 layout_mode = 2
@@ -186,10 +191,15 @@ text = "Feedback & Display"
 
 [node name="Statistics" type="Label" parent="FeedbackContainer" unique_id=312203662]
 layout_mode = 2
+offset_transform_enabled = true
 text = "Statistics"
+horizontal_alignment = 1
 
-[node name="StatisticsOptions" type="HBoxContainer" parent="FeedbackContainer" unique_id=23384012]
+[node name="StatisticsOptions" type="HFlowContainer" parent="FeedbackContainer" unique_id=233765395]
 layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 8
+alignment = 1
 
 [node name="Judging" type="Button" parent="FeedbackContainer/StatisticsOptions" unique_id=1994442766]
 layout_mode = 2
@@ -246,4 +256,7 @@ theme = ExtResource("2_8ef0u")
 theme_override_font_sizes/font_size = 50
 text = "Return Home"
 
+[connection signal="pressed" from="LanguageContainer/KanaStyleOptions/Hiragana" to="." method="_on_hiragana_pressed"]
+[connection signal="pressed" from="LanguageContainer/KanaStyleOptions/Romaji" to="." method="_on_romaji_pressed"]
+[connection signal="pressed" from="LanguageContainer/KanaStyleOptions/Both" to="." method="_on_both_pressed"]
 [connection signal="pressed" from="TitleContainer/MainMenu" to="." method="_on_main_menu_pressed"]

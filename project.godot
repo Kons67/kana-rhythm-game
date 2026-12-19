@@ -15,6 +15,10 @@ run/main_scene="uid://cgcpvtfh668f0"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://Assets/icon.svg"
 
+[autoload]
+
+Kanatranslations="*uid://dqfbmjm88nuva"
+
 [display]
 
 window/size/viewport_width=1920
