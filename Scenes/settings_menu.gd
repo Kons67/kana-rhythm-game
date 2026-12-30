@@ -26,3 +26,10 @@ func _on_lyric_both_pressed() -> void:
 
 func _on_lyric_translation_pressed() -> void:
 	Kanatranslations.lyric_style = Kanatranslations.LyricStyle.TRANSLATION
+
+
+func _on_fun_corner_pressed() -> void:
+	get_tree().change_scene_to_file("res://fun_menu.tscn")
+
+func _on_levels_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/level_select.tscn")

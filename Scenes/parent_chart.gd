@@ -1,5 +1,6 @@
 extends Control
 @export var timer_label : Label
+@export var song : SongData
 # theres probably a lot of debug commands here that i forgot to delete oh well
 # chatbbt make me kana rhythm game make no mistakes
 # whyd godot make kanacell.gd this jumble but ok
@@ -68,6 +69,10 @@ var chart_layout := {
 
 # big ahh function makes the grid outline and kana positions
 func _ready() -> void:
+	if SongPick.song:
+		song = SongPick.song
+	$CanvasLayer3/SongDetail.text = song.title + " - " + song.artist
+	$TextureRect.texture = song.cover_image
 	Kanatranslations.lyric_style_changed.connect(lyric_options)
 	var max_x : int = 0
 	var max_y : int = 0
@@ -86,6 +91,7 @@ func _ready() -> void:
 	for cell in $Cells.get_children():
 		cells[cell.kana] = cell
 	$AnimationPlayer.animation_started.connect(load_chart)
+	$AnimationPlayer.play(song.animation_name)
 	if $AnimationPlayer.is_playing():
 		load_chart($AnimationPlayer.current_animation)
 	if score_label:
@@ -188,7 +194,7 @@ func incoming(kana: String, dir: float, duration: float, from_center: bool = fal
 		note.global_position = target + offset
 	
 	var something = window_factor()
-#													<<<<<<<<<<<<<<<<<<	active notes dicitonary
+#										<<<<<<<<<<<<<<<<<<	active notes dicitonary
 	active_notes.append({
 		"kana": kana,
 		"node": note,
@@ -234,8 +240,8 @@ func beat(_kana: String, _dir: float, _from_center: bool = false, _hold: float =
 # line up the animation correctly
 # before scale speed and starting offset would make the kana arrive at a 
 # different time than keyed so these 2 functions get rid of that
-func load_chart(animation: StringName) -> void:
-	var something : Animation = $AnimationPlayer.get_animation(animation)
+func load_chart(_animation: StringName) -> void:
+	var something : Animation = song.chart
 	chart_notes.clear()
 	next_note = 0
 	lyric_next = 0
@@ -266,13 +272,25 @@ func load_chart(animation: StringName) -> void:
 			var spacer := Control.new()
 			spacer.custom_minimum_size.x = 40
 			lyric_strip.add_child(spacer)
-#		lyric label
-		var label := Label.new()
-		label.add_theme_font_size_override("font_size", 64)
-		label.text = c["kana"].strip_edges()
-		lyric_strip.add_child(label)
-		c["label"] = label
-		c["index"] = n
+		
+#		lyric bar labels
+		var container := VBoxContainer.new()
+#		label for main lyric bar
+		var BigLabel := Label.new()
+		BigLabel.add_theme_font_size_override("font_size", 64)
+		BigLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		BigLabel.text = c["kana"].strip_edges()
+		container.add_child(BigLabel)
+#		label for romaji
+		var SmallLabel := Label.new()
+		SmallLabel.add_theme_font_size_override("font_size", 32)
+		SmallLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		container.add_child(SmallLabel)
+		
+		lyric_strip.add_child(container)
+		c["label"] = container
+		c["biglabel"] = BigLabel
+		c["smalabel"] = SmallLabel
 	lyric_options()
 
 # takes travel time into factor and calculates it so the kana arrives on time
@@ -497,20 +515,28 @@ func update_lyrics() -> void:
 # updating the lyric bar translations
 func lyric_options() -> void:
 	for i in chart_notes.size():
-		var label = chart_notes[i]["label"]
-		if not is_instance_valid(label):
+		var BigLabel = chart_notes[i]["biglabel"]
+		var SmallLabel = chart_notes[i]["smalabel"]
+		if not is_instance_valid(BigLabel) or not is_instance_valid(SmallLabel):
 			continue
-		var kana = chart_notes[i]["kana"]
+		var kana = chart_notes[i]["kana"].strip_edges()
 		match Kanatranslations.lyric_style:
 			Kanatranslations.LyricStyle.HIRAGANA:
-				label.text = kana
+				BigLabel.visible = true
+				BigLabel.text = kana
+				SmallLabel.visible = false
 			Kanatranslations.LyricStyle.ROMAJI:
-				label.text = Kanatranslations.ROMAJITRANSLATION[kana]
+				BigLabel.visible = true
+				SmallLabel.visible = false
+				BigLabel.text = Kanatranslations.ROMAJITRANSLATION[kana]
 			Kanatranslations.LyricStyle.BOTH:
-				label.text = Kanatranslations.ROMAJITRANSLATION[kana] + "\n" + kana
+				BigLabel.visible = true
+				SmallLabel.visible = true
+				BigLabel.text = kana
+				SmallLabel.text = Kanatranslations.ROMAJITRANSLATION[kana]
 #			will update when translations are in place
-			Kanatranslations.LyricStyle.TRANSLATION:
-				label.text = kana
+			#Kanatranslations.LyricStyle.TRANSLATION:
+				#BigLabel.text = kana
 
 # updates the colors for the lyric bar kana
 func update_colors() -> void:
@@ -532,7 +558,7 @@ func update_colors() -> void:
 			color = lyric_ahead_color
 		label.modulate = color
 
-func label_center(label: Label) -> float:
+func label_center(label: Control) -> float:
 	if not is_instance_valid(label):
 		return 0.0
 	return label.position.x + label.size.x / 2

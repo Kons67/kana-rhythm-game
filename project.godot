@@ -18,6 +18,7 @@ config/icon="res://Assets/icon.svg"
 [autoload]
 
 Kanatranslations="*uid://dqfbmjm88nuva"
+SongPick="*uid://ba7feqhnv5gj8"
 
 [display]
 

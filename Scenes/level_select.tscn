@@ -49,5 +49,12 @@ theme = ExtResource("2_nkys2")
 text = "Young Girl A
 siinamota"
 
+[node name="EscapePrison" type="Button" parent="HBoxContainer" unique_id=1009168190]
+layout_mode = 2
+theme = ExtResource("2_nkys2")
+text = "逃げられぬ脱獄
+harenuki"
+
 [connection signal="pressed" from="VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="HBoxContainer/YoungLevel" to="." method="_on_young_level_pressed"]
+[connection signal="pressed" from="HBoxContainer/EscapePrison" to="." method="_on_escape_prison_pressed"]

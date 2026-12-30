@@ -46,7 +46,7 @@ func refresh() -> void:
 			%MainLabel.text = Kanatranslations.ROMAJITRANSLATION[kana]
 		Kanatranslations.KanaStyle.BOTH:
 			%MainLabel.visible = true
-			%SmallLabel.visible = state != State.NEXT
+			%SmallLabel.visible = true
 			%MainLabel.text = kana
 			%SmallLabel.text = Kanatranslations.ROMAJITRANSLATION[kana]
 

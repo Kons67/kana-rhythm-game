@@ -1,0 +1,292 @@
+[gd_scene format=3 uid="uid://kda3okuv745o"]
+
+[ext_resource type="Script" uid="uid://b2qbvlchkpej0" path="res://fun_menu.gd" id="1_h106x"]
+[ext_resource type="Theme" uid="uid://4clb7c7nw8t1" path="res://Assets/Themes/normaltexttheme.tres" id="1_uuybv"]
+[ext_resource type="Theme" uid="uid://2512ot71mfsj" path="res://settingstheme.tres" id="2_h106x"]
+[ext_resource type="Texture2D" uid="uid://detn171hmt4g4" path="res://steam-happy-but-high-quality-v0-22ku6htw4u0c1.webp" id="4_tmiah"]
+[ext_resource type="Texture2D" uid="uid://c1wdm1lclfy46" path="res://daaminnnn.png" id="5_hvnyd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvnyd"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="FunMenu" type="Control" unique_id=306268746]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h106x")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2138574341]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1600588908]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TitleContainer" type="VBoxContainer" parent="." unique_id=1145209011]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -418.0
+offset_right = -1.0
+offset_bottom = -203.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="TitleContainer" unique_id=349869671]
+layout_mode = 2
+theme = ExtResource("1_uuybv")
+theme_override_font_sizes/font_size = 92
+text = "Fun Settings"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TitleContainer" unique_id=95553950]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+
+[node name="MainMenu" type="Button" parent="TitleContainer/HBoxContainer" unique_id=612224959]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_h106x")
+theme_override_font_sizes/font_size = 50
+text = "Main Menu"
+
+[node name="Settings" type="Button" parent="TitleContainer/HBoxContainer" unique_id=537551549]
+layout_mode = 2
+theme = ExtResource("2_h106x")
+theme_override_font_sizes/font_size = 50
+text = "Settings"
+
+[node name="Levels" type="Button" parent="TitleContainer/HBoxContainer" unique_id=687954774]
+layout_mode = 2
+theme = ExtResource("2_h106x")
+theme_override_font_sizes/font_size = 50
+text = "Levels"
+
+[node name="TitlesContainer" type="VBoxContainer" parent="." unique_id=1920004545]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.215
+anchor_top = 0.37
+anchor_right = 0.5
+anchor_bottom = 0.92600006
+offset_left = 7.1999817
+offset_top = 0.3999939
+offset_bottom = -0.080078125
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_h106x")
+
+[node name="FullCombo" type="Label" parent="TitlesContainer" unique_id=1552308942]
+layout_mode = 2
+text = "Full Combo Celly"
+
+[node name="Hidden" type="Label" parent="TitlesContainer" unique_id=334652617]
+layout_mode = 2
+text = "Hidden"
+
+[node name="Mirror" type="Label" parent="TitlesContainer" unique_id=671247522]
+layout_mode = 2
+text = "Mirror (trippy)"
+
+[node name="Hardcore" type="Label" parent="TitlesContainer" unique_id=2084947825]
+layout_mode = 2
+text = "Hardcore (no misses)"
+
+[node name="ChartRotate" type="Label" parent="TitlesContainer" unique_id=861646659]
+layout_mode = 2
+text = "Chart Rotation (very trippy)"
+
+[node name="BestCursor" type="Label" parent="TitlesContainer" unique_id=1355905226]
+layout_mode = 2
+text = "Best Cursor"
+
+[node name="RandomCursor" type="Label" parent="TitlesContainer" unique_id=1808544979]
+layout_mode = 2
+text = "Random Cursor"
+
+[node name="Secret" type="Label" parent="TitlesContainer" unique_id=2040941550]
+layout_mode = 2
+text = "Secret"
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=1040757770]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.51000005
+anchor_top = 0.37
+anchor_right = 0.79200006
+anchor_bottom = 0.92600006
+offset_left = 0.79992676
+offset_top = 0.3999939
+offset_right = -0.6401367
+offset_bottom = -0.080078125
+theme = ExtResource("2_h106x")
+theme_override_constants/separation = 8
+
+[node name="FullComboButton" type="Button" parent="ButtonsContainer" unique_id=232030102]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Off"
+
+[node name="HiddenButton" type="Button" parent="ButtonsContainer" unique_id=1682903264]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Off"
+
+[node name="MirrorButton" type="Button" parent="ButtonsContainer" unique_id=1871810333]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Off"
+
+[node name="HardcoreButton" type="Button" parent="ButtonsContainer" unique_id=1990765165]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Off"
+
+[node name="ChartRotateButton" type="Button" parent="ButtonsContainer" unique_id=484921879]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Off"
+
+[node name="BestCursorButton" type="Button" parent="ButtonsContainer" unique_id=2065609400]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Off"
+
+[node name="RandomCursorButton" type="Button" parent="ButtonsContainer" unique_id=118469392]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Off"
+
+[node name="SecretButton" type="Button" parent="ButtonsContainer" unique_id=82905785]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Off"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1927738306]
+layer = 0
+
+[node name="BackgroundDim" type="ColorRect" parent="CanvasLayer2" unique_id=1455652636]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3254902, 0.3254902, 0.3254902, 0.42352942)
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer4" type="CanvasLayer" parent="." unique_id=1771858643]
+layer = 2
+
+[node name="PopupMenu" type="PanelContainer" parent="CanvasLayer4" unique_id=2071859749]
+unique_name_in_owner = true
+offset_left = 560.0
+offset_top = 340.0
+offset_right = 1360.0
+offset_bottom = 740.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_hvnyd")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer4/PopupMenu" unique_id=468753202]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer4/PopupMenu/MarginContainer" unique_id=7928764]
+layout_mode = 2
+theme = ExtResource("2_h106x")
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="CanvasLayer4/PopupMenu/MarginContainer/VBoxContainer" unique_id=1358262373]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "Title"
+
+[node name="Description" type="Label" parent="CanvasLayer4/PopupMenu/MarginContainer/VBoxContainer" unique_id=132170185]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_position = Vector2(0, -20)
+theme_override_font_sizes/font_size = 36
+text = "Description"
+autowrap_mode = 3
+
+[node name="Options" type="HFlowContainer" parent="CanvasLayer4/PopupMenu/MarginContainer/VBoxContainer" unique_id=225085316]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_position = Vector2(0, 10)
+theme_override_constants/h_separation = 8
+
+[node name="DoneButton" type="Button" parent="CanvasLayer4/PopupMenu/MarginContainer/VBoxContainer" unique_id=1828972071]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_position = Vector2(0, 30)
+text = "Done"
+
+[node name="SteamHappyButHighQualityV022Ku6Htw4u0c1" type="Sprite2D" parent="." unique_id=1537799206]
+visible = false
+position = Vector2(222, 532)
+scale = Vector2(0.4453125, 1.0362962)
+texture = ExtResource("4_tmiah")
+
+[node name="SteamHappyButHighQualityV022Ku6Htw4u0c2" type="Sprite2D" parent="." unique_id=1155823937]
+visible = false
+position = Vector2(1712.2285, 543)
+scale = Vector2(0.34758905, 1.0739099)
+texture = ExtResource("4_tmiah")
+
+[node name="SteamHappyButHighQualityV022Ku6Htw4u0c3" type="Sprite2D" parent="." unique_id=2107561194]
+visible = false
+position = Vector2(1351, 166.99997)
+scale = Vector2(0.32535702, 0.23176977)
+texture = ExtResource("4_tmiah")
+
+[node name="Daaminnnn" type="Sprite2D" parent="." unique_id=1182609871]
+position = Vector2(187, 567)
+scale = Vector2(2.3281252, 5.2499995)
+texture = ExtResource("5_hvnyd")
+
+[node name="Daaminnnn2" type="Sprite2D" parent="." unique_id=501895060]
+position = Vector2(1722.5, 592.5)
+scale = Vector2(2.1484375, 6.3515625)
+texture = ExtResource("5_hvnyd")
+
+[node name="Daaminnnn3" type="Sprite2D" parent="." unique_id=1929883009]
+position = Vector2(1375, 161)
+scale = Vector2(1.453125, 1)
+texture = ExtResource("5_hvnyd")
+
+[connection signal="pressed" from="TitleContainer/HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="TitleContainer/HBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="TitleContainer/HBoxContainer/Levels" to="." method="_on_levels_pressed"]

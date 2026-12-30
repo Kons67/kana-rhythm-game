@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://btnaa8db8ou26"]
 
 [ext_resource type="Script" uid="uid://dmls46u6m7fnt" path="res://Scenes/parent_chart.gd" id="1_ag8nt"]
+[ext_resource type="Resource" uid="uid://dkov4lfa1dhrv" path="res://songs/younggirl/youmggirla.tres" id="2_qqu4k"]
 [ext_resource type="PackedScene" uid="uid://dousrsr2wrg6o" path="res://Scenes/note.tscn" id="2_vl247"]
-[ext_resource type="AudioStream" uid="uid://wq1oqjc0yvht" path="res://Assets/Young Girl A.mp3" id="3_qqu4k"]
 [ext_resource type="Script" uid="uid://bwku1lcioq61b" path="res://Scenes/stopwatch.gd" id="4_ag8nt"]
-[ext_resource type="Texture2D" uid="uid://dsgllaiopo1ot" path="res://Assets/youngigrl.jpg" id="5_82uiw"]
+[ext_resource type="Animation" uid="uid://cbwowfvsqsiu3" path="res://songs/younggirl/younggirla.res" id="4_vl247"]
+[ext_resource type="Animation" uid="uid://cjnqy50q5lh3n" path="res://songs/harenuki/harenuki.res" id="5_62ipa"]
 [ext_resource type="Theme" uid="uid://4clb7c7nw8t1" path="res://Assets/Themes/normaltexttheme.tres" id="6_vl247"]
 
 [sub_resource type="Animation" id="Animation_fb0bx"]
@@ -70,233 +71,11 @@ tracks/4/keys = {
 "values": [false]
 }
 
-[sub_resource type="Animation" id="Animation_rajq7"]
-resource_name = "younggirla"
-length = 60.1
-step = 0.05
-tracks/0/type = "audio"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AudioStreamPlayer")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 52.08519,
-"stream": ExtResource("3_qqu4k")
-}],
-"times": PackedFloat32Array(0)
-}
-tracks/0/use_blend = true
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(2.6, 3.1, 3.5, 4, 4.45, 4.84, 5.3, 6.25, 7.1, 8.1, 9, 10, 10.4, 10.84, 11.3, 11.8, 12.2, 12.7, 13.2, 13.64, 14.6, 15.57, 16, 16.5, 17.4, 17.8, 18.24, 19.2, 19.65, 20.1, 20.58, 21.03, 21.44, 21.86, 22.03, 22.34, 22.46, 22.74, 22.876, 23.1, 23.243, 23.46, 23.626, 23.96),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"values": [{
-"args": ["ゆ", 225.0],
-"method": &"beat"
-}, {
-"args": ["め", 45.0],
-"method": &"beat"
-}, {
-"args": ["を", 180.0],
-"method": &"beat"
-}, {
-"args": ["あ", 315.0],
-"method": &"beat"
-}, {
-"args": ["つ", 315.0],
-"method": &"beat"
-}, {
-"args": ["め", 225.0],
-"method": &"beat"
-}, {
-"args": ["て", 0.0],
-"method": &"beat"
-}, {
-"args": ["ち", 225.0],
-"method": &"beat"
-}, {
-"args": ["と", 45.0],
-"method": &"beat"
-}, {
-"args": ["ち", 225.0],
-"method": &"beat"
-}, {
-"args": ["と", 225.0],
-"method": &"beat"
-}, {
-"args": ["ま", 225.0],
-"method": &"beat"
-}, {
-"args": ["ち", 225.0],
-"method": &"beat"
-}, {
-"args": ["か", 225.0],
-"method": &"beat"
-}, {
-"args": ["え", 225.0],
-"method": &"beat"
-}, {
-"args": ["た", 225.0],
-"method": &"beat"
-}, {
-"args": ["か", 225.0],
-"method": &"beat"
-}, {
-"args": ["ら", 225.0],
-"method": &"beat"
-}, {
-"args": ["あ", 225.0, true],
-"method": &"beat"
-}, {
-"args": ["あ", 225.0, true],
-"method": &"beat"
-}, {
-"args": ["あ", 225.0],
-"method": &"beat"
-}, {
-"args": ["と", 225.0],
-"method": &"beat"
-}, {
-"args": ["き", 225.0],
-"method": &"beat"
-}, {
-"args": ["に", 225.0],
-"method": &"beat"
-}, {
-"args": ["と", 225.0],
-"method": &"beat"
-}, {
-"args": ["き", 225.0],
-"method": &"beat"
-}, {
-"args": ["に", 225.0],
-"method": &"beat"
-}, {
-"args": ["つ", 225.0],
-"method": &"beat"
-}, {
-"args": ["ま", 225.0],
-"method": &"beat"
-}, {
-"args": ["す", 225.0],
-"method": &"beat"
-}, {
-"args": ["い", 225.0],
-"method": &"beat"
-}, {
-"args": ["た", 225.0],
-"method": &"beat"
-}, {
-"args": ["て", 225.0],
-"method": &"beat"
-}, {
-"args": ["さ", 225.0],
-"method": &"beat"
-}, {
-"args": ["む", 225.0],
-"method": &"beat"
-}, {
-"args": ["さ", 225.0],
-"method": &"beat"
-}, {
-"args": ["む", 225.0, false, 1.0, "い"],
-"method": &"beat"
-}, {
-"args": ["さ", 225.0],
-"method": &"beat"
-}, {
-"args": ["む", 225.0],
-"method": &"beat"
-}, {
-"args": ["さ", 225.0],
-"method": &"beat"
-}, {
-"args": ["む", 225.0],
-"method": &"beat"
-}, {
-"args": ["さ", 225.0],
-"method": &"beat"
-}, {
-"args": ["む", 225.0],
-"method": &"beat"
-}, {
-"args": ["ち", 225.0],
-"method": &"beat"
-}]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:travel_time")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(4.9),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.5]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath(".:start_scale")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(4.9, 8.25),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [2.0, 3.0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath(".:spawn_distance")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(4.9),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [200]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath(".:from_center")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(12.95, 14.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = false
-tracks/6/path = NodePath(".:direction")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 0,
-"values": []
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fb0bx"]
 _data = {
 &"RESET": SubResource("Animation_fb0bx"),
-&"younggirla": SubResource("Animation_rajq7")
+&"harenuki": ExtResource("5_62ipa"),
+&"younggirla": ExtResource("4_vl247")
 }
 
 [sub_resource type="Theme" id="Theme_u6b15"]
@@ -316,26 +95,15 @@ offset_right = 470.0
 offset_bottom = 300.0
 scale = Vector2(1.25, 1.25)
 script = ExtResource("1_ag8nt")
-next_count = null
+timer_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Stopwatch")
+song = ExtResource("2_qqu4k")
 travel_time = 0.5
 start_scale = 3.0
 note_scene = ExtResource("2_vl247")
 spawn_distance = 200
 direction = 119.0
-perfect_ms = null
-great_ms = null
-ok_ms = null
-miss_ms = null
-offset_ms = null
-group_gap = null
-lyric_past_color = null
-lyric_curr_color = null
-lyric_next_color = null
-lyric_ahead_color = null
-timer_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Stopwatch")
 score_label = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Score")
 lyric_strip = NodePath("CanvasLayer/MarginContainer/HBoxContainer")
-from_center = false
 
 [node name="HomeButton" type="Button" parent="." unique_id=2035042155]
 layout_mode = 0
@@ -365,7 +133,6 @@ mouse_filter = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2015716973]
 libraries/ = SubResource("AnimationLibrary_fb0bx")
-autoplay = &"younggirla"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=321504480]
 volume_db = -15.23
@@ -412,11 +179,6 @@ layout_mode = 2
 horizontal_alignment = 2
 script = ExtResource("4_ag8nt")
 
-[node name="CoverArt" type="Sprite2D" parent="." unique_id=1218564805]
-position = Vector2(-171.19998, 163.19997)
-scale = Vector2(0.5499999, 0.5499999)
-texture = ExtResource("5_82uiw")
-
 [node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=1522704378]
 
 [node name="SongDetail" type="Label" parent="CanvasLayer3" unique_id=625125738]
@@ -442,5 +204,14 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=13179199]
+layout_mode = 0
+offset_left = -312.79996
+offset_top = 10.400001
+offset_right = -272.79996
+offset_bottom = 50.4
+scale = Vector2(7.175999, 7.4640007)
+expand_mode = 1
 
 [connection signal="pressed" from="HomeButton" to="." method="_on_home_button_pressed"]
