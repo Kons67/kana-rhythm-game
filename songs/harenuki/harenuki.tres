@@ -13,4 +13,6 @@ audio = ExtResource("1_nwjha")
 chart = ExtResource("2_nuv16")
 animation_name = "harenuki"
 cover_image = ExtResource("3_nuv16")
+group_gap = 0.5
+next_count = 2
 metadata/_custom_type_script = "uid://bwbrb3fd2x54n"

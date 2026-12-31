@@ -68,14 +68,19 @@ var chart_layout := {
 # line 67
 
 # big ahh function makes the grid outline and kana positions
+# it also does a bunch of other stuff i lowk dont know 
 func _ready() -> void:
 	if SongPick.song:
 		song = SongPick.song
 	$CanvasLayer3/SongDetail.text = song.title + " - " + song.artist
 	$TextureRect.texture = song.cover_image
 	Kanatranslations.lyric_style_changed.connect(lyric_options)
+	group_gap = song.group_gap
+	next_count = song.next_count
+#	aasdasdasdasd
 	var max_x : int = 0
 	var max_y : int = 0
+#	making the grid
 	for kana in chart_layout:
 		var loop: Vector2i = chart_layout[kana]
 		var cell: KanaCell = KANACELL.instantiate()
@@ -97,6 +102,7 @@ func _ready() -> void:
 	if score_label:
 		score_label.text = "Score: 0"
 	print("score label: ", score_label, " text: ", score_label.text if score_label	 else "none")
+	
 # transforms the vector 2 cords from chart layout to pixels
 func cell_to_pos(loop: Vector2i) -> Vector2:
 	return Vector2(loop) * CellSize
@@ -107,6 +113,7 @@ func pos_to_cell(local: Vector2) -> Vector2i:
 
 # sets the cell state
 func set_cell_state(kana: String, s: KanaCell.State) -> void:
+	kana = translate_kana(kana)
 	if cells.has(kana):
 		cells[kana].state = s
 
@@ -170,13 +177,13 @@ func incoming(kana: String, dir: float, duration: float, from_center: bool = fal
 		line.default_color = Color.WHITE
 		add_child(line)
 		
-	if not cells.has(kana):
+	if not cells.has(translate_kana(kana)):
 		push_error("No cell for kana: " + kana)
 		return
-	var cell: Control = cells[kana]
+	var cell: Control = cells[translate_kana(kana)]
 	var note = note_scene.instantiate()
 	add_child(note)
-	note.text = kana
+	note.text = translate_kana(kana)
 #	makes the next kana centered
 	var half : Vector2 = note.get_combined_minimum_size() / 2
 	note.pivot_offset = half 
@@ -194,7 +201,7 @@ func incoming(kana: String, dir: float, duration: float, from_center: bool = fal
 		note.global_position = target + offset
 	
 	var something = window_factor()
-#										<<<<<<<<<<<<<<<<<<	active notes dicitonary
+#						<<<<<<<<<<<<<<<<<<	active notes dicitonary
 	active_notes.append({
 		"kana": kana,
 		"node": note,
@@ -233,6 +240,7 @@ func window_factor() -> float:
 # it calls window factor which calculates how close the user hit the kana based on the hit time
 # then it like it returns the score or smth idrk
 
+# functino used for keys in the animation, very tedious but very customizable
 func beat(_kana: String, _dir: float, _from_center: bool = false, _hold: float = 0.0, _end_kana: String = "") -> void:
 	pass
 
@@ -343,7 +351,7 @@ func grade(i: Dictionary, result: String, points: int) -> void:
 func judge_tap(kana: String) -> void:
 	var t = now()
 	for i in active_notes:
-		if i["kana"] != kana or i["holding"]:
+		if translate_kana(i["kana"]) != kana or i["holding"]:
 			continue
 		var diff : float = t - i["hit_time"] - offset_ms / 1000.0
 		var timing = absf(diff)
@@ -380,6 +388,7 @@ func judge_tap(kana: String) -> void:
 		return
 
 func cell_center(kana: String):
+	kana = translate_kana(kana)
 	return cell_to_pos(chart_layout[kana]) + Vector2(CellSize, CellSize) / 2
 
 # calculates the drag score
@@ -562,7 +571,12 @@ func label_center(label: Control) -> float:
 	if not is_instance_valid(label):
 		return 0.0
 	return label.position.x + label.size.x / 2
-	
+
+func translate_kana(kana: String) -> String:
+	const FROM := "がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽぁぃぅぇぉゃゅょ"
+	const TO := "かきくけこさしすせそたちつてとはひふへほはひふへほあいうえおやゆよ"
+	var i := FROM.find(kana)
+	return TO[i] if i != -1 else kana
 
 #func _input(event: InputEvent) -> void:
 	#if event.is_action_pressed("test"):
