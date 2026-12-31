@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtey75w1t8xbb"]
 
 [ext_resource type="Script" uid="uid://nrm5s03mtl3t" path="res://Scenes/settings_menu.gd" id="1_8ef0u"]
-[ext_resource type="Theme" uid="uid://2512ot71mfsj" path="res://settingstheme.tres" id="2_7y5a0"]
+[ext_resource type="Theme" uid="uid://2512ot71mfsj" path="res://Assets/Themes/settingstheme.tres" id="2_7y5a0"]
 [ext_resource type="Theme" uid="uid://4clb7c7nw8t1" path="res://Assets/Themes/normaltexttheme.tres" id="2_8ef0u"]
 
 [node name="SettingsMenu" type="Control" unique_id=700815415]

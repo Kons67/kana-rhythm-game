@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1wdm1lclfy46"
-path="res://.godot/imported/daaminnnn.png-abec6012b340ca6309c2e69b93095644.ctex"
+path="res://.godot/imported/daaminnnn.png-95e0b73596979e20ace59430759dd103.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://daaminnnn.png"
-dest_files=["res://.godot/imported/daaminnnn.png-abec6012b340ca6309c2e69b93095644.ctex"]
+source_file="res://Assets/random/daaminnnn.png"
+dest_files=["res://.godot/imported/daaminnnn.png-95e0b73596979e20ace59430759dd103.ctex"]
 
 [params]
 

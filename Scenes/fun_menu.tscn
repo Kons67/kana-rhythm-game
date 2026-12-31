@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://kda3okuv745o"]
 
-[ext_resource type="Script" uid="uid://b2qbvlchkpej0" path="res://fun_menu.gd" id="1_h106x"]
+[ext_resource type="Script" uid="uid://b2qbvlchkpej0" path="res://Scenes/fun_menu.gd" id="1_h106x"]
 [ext_resource type="Theme" uid="uid://4clb7c7nw8t1" path="res://Assets/Themes/normaltexttheme.tres" id="1_uuybv"]
-[ext_resource type="Theme" uid="uid://2512ot71mfsj" path="res://settingstheme.tres" id="2_h106x"]
-[ext_resource type="Texture2D" uid="uid://detn171hmt4g4" path="res://steam-happy-but-high-quality-v0-22ku6htw4u0c1.webp" id="4_tmiah"]
-[ext_resource type="Texture2D" uid="uid://c1wdm1lclfy46" path="res://daaminnnn.png" id="5_hvnyd"]
+[ext_resource type="Theme" uid="uid://2512ot71mfsj" path="res://Assets/Themes/settingstheme.tres" id="2_h106x"]
+[ext_resource type="Texture2D" uid="uid://detn171hmt4g4" path="res://Assets/random/steam-happy-but-high-quality-v0-22ku6htw4u0c1.webp" id="4_tmiah"]
+[ext_resource type="Texture2D" uid="uid://c1wdm1lclfy46" path="res://Assets/random/daaminnnn.png" id="5_hvnyd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvnyd"]
 bg_color = Color(0, 0, 0, 1)

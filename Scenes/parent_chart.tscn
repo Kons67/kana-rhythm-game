@@ -7,9 +7,9 @@
 [ext_resource type="Animation" uid="uid://cbwowfvsqsiu3" path="res://songs/younggirl/younggirla.res" id="4_vl247"]
 [ext_resource type="Animation" uid="uid://cjnqy50q5lh3n" path="res://songs/harenuki/harenuki.res" id="5_62ipa"]
 [ext_resource type="Theme" uid="uid://4clb7c7nw8t1" path="res://Assets/Themes/normaltexttheme.tres" id="6_vl247"]
-[ext_resource type="Texture2D" uid="uid://c1wdm1lclfy46" path="res://daaminnnn.png" id="8_slmun"]
-[ext_resource type="Texture2D" uid="uid://57xr1ypbixx7" path="res://1767730691501-81316bc3-5923-459d-86cc-47350cae9d19_1.jpg.webp" id="10_dlj6m"]
-[ext_resource type="Texture2D" uid="uid://dpdelt66xiciv" path="res://Screenshot 2026-12-31 at 2.04.26 AM.png" id="10_slmun"]
+[ext_resource type="Texture2D" uid="uid://c1wdm1lclfy46" path="res://Assets/random/daaminnnn.png" id="8_slmun"]
+[ext_resource type="Texture2D" uid="uid://57xr1ypbixx7" path="res://Assets/random/1767730691501-81316bc3-5923-459d-86cc-47350cae9d19_1.jpg.webp" id="10_dlj6m"]
+[ext_resource type="Texture2D" uid="uid://dpdelt66xiciv" path="res://Assets/random/Screenshot 2026-12-31 at 2.04.26 AM.png" id="10_slmun"]
 
 [sub_resource type="Animation" id="Animation_fb0bx"]
 length = 0.001
