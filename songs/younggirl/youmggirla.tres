@@ -3,10 +3,10 @@
 [ext_resource type="AudioStream" uid="uid://wq1oqjc0yvht" path="res://songs/younggirl/Young Girl A.mp3" id="1_2h6xk"]
 [ext_resource type="Animation" uid="uid://cbwowfvsqsiu3" path="res://songs/younggirl/younggirla.res" id="2_becij"]
 [ext_resource type="Texture2D" uid="uid://dsgllaiopo1ot" path="res://Assets/youngigrl.jpg" id="3_0spoj"]
-[ext_resource type="Script" uid="uid://bwbrb3fd2x54n" path="res://Scenes/song_data.gd" id="4_s72c5"]
+[ext_resource type="Script" uid="uid://bwbrb3fd2x54n" path="res://Scenes/song_data.gd" id="4_2h6xk"]
 
 [resource]
-script = ExtResource("4_s72c5")
+script = ExtResource("4_2h6xk")
 title = "Young Girl A"
 artist = "Siinamota"
 audio = ExtResource("1_2h6xk")

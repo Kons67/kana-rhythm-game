@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="SongData" format=3 uid="uid://ck3a2yk1b52bt"]
 
 [ext_resource type="AudioStream" uid="uid://ckesm1uv6x5e8" path="res://songs/harenuki/harenuki.mp3" id="1_nwjha"]
-[ext_resource type="Script" uid="uid://bwbrb3fd2x54n" path="res://Scenes/song_data.gd" id="1_vjdij"]
 [ext_resource type="Animation" uid="uid://cjnqy50q5lh3n" path="res://songs/harenuki/harenuki.res" id="2_nuv16"]
 [ext_resource type="Texture2D" uid="uid://djiey8iwr3hgf" path="res://Assets/harenuki.jpg" id="3_nuv16"]
+[ext_resource type="Script" uid="uid://bwbrb3fd2x54n" path="res://Scenes/song_data.gd" id="4_nuv16"]
 
 [resource]
-script = ExtResource("1_vjdij")
+script = ExtResource("4_nuv16")
 title = "逃げられぬ脱獄"
 artist = "harenuki"
 audio = ExtResource("1_nwjha")
@@ -14,5 +14,4 @@ chart = ExtResource("2_nuv16")
 animation_name = "harenuki"
 cover_image = ExtResource("3_nuv16")
 group_gap = 0.5
-next_count = 2
 metadata/_custom_type_script = "uid://bwbrb3fd2x54n"
