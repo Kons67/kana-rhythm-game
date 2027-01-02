@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SongData" format=3 uid="uid://dfdsbbsltywbc"]
+
+[ext_resource type="Script" uid="uid://bwbrb3fd2x54n" path="res://Scenes/song_data.gd" id="1_5jy7q"]
+[ext_resource type="AudioStream" uid="uid://cjq0o0hioyo68" path="res://songs/test/Surfside, avaluna - Intertwined (SPOTISAVER).mp3" id="1_wsi1m"]
+[ext_resource type="Animation" uid="uid://byudj6pb6odfk" path="res://songs/test/test.res" id="2_0s6t8"]
+[ext_resource type="Texture2D" uid="uid://djitc62gphg5b" path="res://Assets/Intertwined.jpg" id="3_q3h78"]
+
+[resource]
+script = ExtResource("1_5jy7q")
+title = "Intertwined"
+artist = "Surfside, avaluna"
+audio = ExtResource("1_wsi1m")
+chart = ExtResource("2_0s6t8")
+animation_name = "test"
+cover_image = ExtResource("3_q3h78")
+metadata/_custom_type_script = "uid://bwbrb3fd2x54n"

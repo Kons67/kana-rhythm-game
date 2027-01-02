@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cjq0o0hioyo68"
+path="res://.godot/imported/Surfside, avaluna - Intertwined (SPOTISAVER).mp3-704085118c5e2a6683e1dc530bcdb40b.mp3str"
+
+[deps]
+
+source_file="res://songs/test/Surfside, avaluna - Intertwined (SPOTISAVER).mp3"
+dest_files=["res://.godot/imported/Surfside, avaluna - Intertwined (SPOTISAVER).mp3-704085118c5e2a6683e1dc530bcdb40b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

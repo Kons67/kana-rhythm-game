@@ -55,6 +55,14 @@ theme = ExtResource("2_nkys2")
 text = "逃げられぬ脱獄
 harenuki"
 
+[node name="Test" type="Button" parent="HBoxContainer" unique_id=506065503]
+layout_mode = 2
+theme = ExtResource("2_nkys2")
+text = "Intertwined
+Surfside, avaluna
+test song"
+
 [connection signal="pressed" from="VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="HBoxContainer/YoungLevel" to="." method="_on_young_level_pressed"]
 [connection signal="pressed" from="HBoxContainer/EscapePrison" to="." method="_on_escape_prison_pressed"]
+[connection signal="pressed" from="HBoxContainer/Test" to="." method="_on_test_pressed"]

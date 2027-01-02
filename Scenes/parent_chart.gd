@@ -57,15 +57,17 @@ var lyric_next: int = 0
 # translations
 @onready var JPLabel: Label = %JPLabel
 @onready var RomajiLabel: Label = %RomajiLabel
+var translations := []
+var translation_labels := []
 func _on_home_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 
 # layout of traditional hiragana chart, i hope godot supports japanese :pray emoji:
 # line of doom, 8 lines condensed into one
+# line 67
 var chart_layout := {
 	"あ": Vector2i(9, 0), "い": Vector2i(9, 1), "う": Vector2i(9, 2), "え": Vector2i(9, 3), "お": Vector2i(9, 4), "か": Vector2i(8, 0), "き": Vector2i(8, 1), "く": Vector2i(8, 2), "け": Vector2i(8, 3), "こ": Vector2i(8, 4), "さ": Vector2i(7, 0), "し": Vector2i(7, 1), "す": Vector2i(7, 2), "せ": Vector2i(7, 3), "そ": Vector2i(7, 4), "た": Vector2i(6, 0), "ち": Vector2i(6, 1), "つ": Vector2i(6, 2), "て": Vector2i(6, 3), "と": Vector2i(6, 4), "な": Vector2i(5, 0), "に": Vector2i(5, 1), "ぬ": Vector2i(5, 2), "ね": Vector2i(5, 3), "の": Vector2i(5, 4), "は": Vector2i(4, 0), "ひ": Vector2i(4, 1), "ふ": Vector2i(4, 2), "へ": Vector2i(4, 3), "ほ": Vector2i(4, 4), "ま": Vector2i(3, 0), "み": Vector2i(3, 1), "む": Vector2i(3, 2), "め": Vector2i(3, 3), "も": Vector2i(3, 4), "や": Vector2i(2, 0), "ゆ": Vector2i(2, 2), "よ": Vector2i(2, 4), "ら": Vector2i(1, 0), "り": Vector2i(1, 1), "る": Vector2i(1, 2), "れ": Vector2i(1, 3), "ろ": Vector2i(1, 4), "わ": Vector2i(0, 1), "ん": Vector2i(0, 2), "を": Vector2i(0, 3)
 }
-# line 67
 
 # big ahh function makes the grid outline and kana positions
 # it also does a bunch of other stuff i lowk dont know 
@@ -180,26 +182,24 @@ func incoming(kana: String, dir: float, duration: float, from_center: bool = fal
 	if not cells.has(translate_kana(kana)):
 		push_error("No cell for kana: " + kana)
 		return
-	var cell: Control = cells[translate_kana(kana)]
 	var note = note_scene.instantiate()
 	add_child(note)
+#	math for making the incoming kana angled stuff
 	note.text = translate_kana(kana)
-#	makes the next kana centered
-	var half : Vector2 = note.get_combined_minimum_size() / 2
+	note.reset_size()
+	var half : Vector2 = note.size / 2
 	note.pivot_offset = half 
 #	calculates the cord of the kana incomding 
-	var target = cell.global_position + Vector2(CellSize, CellSize) / 2 - half
+	var target : Vector2 = cell_center(kana) - half
 	note.scale = Vector2.ONE * start_scale
 #	used to check if the calculations are right
 	var angle = deg_to_rad(dir)
 	var offset = Vector2(cos(angle), sin(angle)) * spawn_distance
 	print("direction ", direction, " -> offset ", offset)
-
 	if from_center:   
-		note.global_position = target
+		note.position = target
 	else:
-		note.global_position = target + offset
-	
+		note.position = target + offset
 	var something = window_factor()
 #						<<<<<<<<<<<<<<<<<<	active notes dicitonary
 	active_notes.append({
@@ -222,7 +222,7 @@ func incoming(kana: String, dir: float, duration: float, from_center: bool = fal
 #	tween is tweening
 	var tween = note.create_tween().set_parallel(true)
 	var nothing := start_scale
-	tween.tween_property(note, "global_position", target, duration)
+	tween.tween_property(note, "position", target, duration)
 	tween.tween_method(func(t: float): note.scale = Vector2.ONE * pow(nothing, 1.0 - t), 0.0, 1.0, duration)
 	if hold <= 0.0:
 		tween.chain().tween_callback(note.queue_free)
@@ -251,6 +251,8 @@ func beat(_kana: String, _dir: float, _from_center: bool = false, _hold: float =
 func load_chart(_animation: StringName) -> void:
 	var something : Animation = song.chart
 	chart_notes.clear()
+	translations.clear()
+	translation_labels.clear()
 	next_note = 0
 	lyric_next = 0
 	combo = 0
@@ -258,6 +260,11 @@ func load_chart(_animation: StringName) -> void:
 		if something.track_get_type(track) != Animation.TYPE_METHOD:
 			continue
 		for k in something.track_get_key_count(track):
+			if something.method_track_get_name(track, k) == "translations":
+				translations.append({
+					"time": something.track_get_key_time(track, k),
+					"text": something.method_track_get_params(track, k)
+				})
 			if something.method_track_get_name(track, k) != "beat":
 				continue
 			var args = something.method_track_get_params(track, k)
@@ -270,16 +277,26 @@ func load_chart(_animation: StringName) -> void:
 				"end_kana": args[4] if args.size() > 4 else ""
 			})
 	chart_notes.sort_custom(func(a, b): return a["time"] < b["time"])
+
 	#print(chart_notes)
 #	gets the kana in lyric bar
 	for child in lyric_strip.get_children():
 		child.queue_free()
 	for n in chart_notes.size():
 		var c = chart_notes[n]
-		if n > 0 and c["time"] - chart_notes[n - 1]["time"] > group_gap:
+		if n == 0 or n > 0 and c["time"] - chart_notes[n - 1]["time"] > group_gap:
 			var spacer := Control.new()
 			spacer.custom_minimum_size.x = 40
 			lyric_strip.add_child(spacer)
+#			makes the translaiton line appear and a child of the kanas so it follows it
+			if not translations.is_empty():
+				var line = translations.pop_front()
+				var idk = Label.new()
+				idk.add_theme_font_size_override("font_size", 32)
+				idk.text = line["text"]
+				idk.position = Vector2(40, 100)
+				spacer.add_child(idk)
+				translation_labels.append(idk)
 		
 #		lyric bar labels
 		var container := VBoxContainer.new()
@@ -543,9 +560,6 @@ func lyric_options() -> void:
 				SmallLabel.visible = true
 				BigLabel.text = kana
 				SmallLabel.text = Kanatranslations.ROMAJITRANSLATION[kana]
-#			will update when translations are in place
-			#Kanatranslations.LyricStyle.TRANSLATION:
-				#BigLabel.text = kana
 
 # updates the colors for the lyric bar kana
 func update_colors() -> void:
@@ -578,6 +592,9 @@ func translate_kana(kana: String) -> String:
 	var i := FROM.find(kana)
 	return TO[i] if i != -1 else kana
 
+func translation(text: String) -> void:
+	pass
+	
 #func _input(event: InputEvent) -> void:
 	#if event.is_action_pressed("test"):
 		#incoming("あ")

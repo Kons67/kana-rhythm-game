@@ -6,13 +6,14 @@
 [ext_resource type="Script" uid="uid://bwku1lcioq61b" path="res://Scenes/stopwatch.gd" id="4_ag8nt"]
 [ext_resource type="Animation" uid="uid://cbwowfvsqsiu3" path="res://songs/younggirl/younggirla.res" id="4_vl247"]
 [ext_resource type="Animation" uid="uid://cjnqy50q5lh3n" path="res://songs/harenuki/harenuki.res" id="5_62ipa"]
+[ext_resource type="Animation" uid="uid://byudj6pb6odfk" path="res://songs/test/test.res" id="6_s2i74"]
 [ext_resource type="Theme" uid="uid://4clb7c7nw8t1" path="res://Assets/Themes/normaltexttheme.tres" id="6_vl247"]
 [ext_resource type="Texture2D" uid="uid://c1wdm1lclfy46" path="res://Assets/random/daaminnnn.png" id="8_slmun"]
 [ext_resource type="Texture2D" uid="uid://cb61ijdnrgafv" path="res://Assets/random/Screenshot 2026-12-31 at 1.09.50 PM.png" id="9_slmun"]
 [ext_resource type="Texture2D" uid="uid://3h3j6xpior5o" path="res://Assets/random/unit-circle-in-godot-format-version-2-by-foxsinart-v0-g4jjsuc5l94c1.webp" id="10_s2i74"]
 
 [sub_resource type="Animation" id="Animation_fb0bx"]
-length = 0.001
+length = 0.36298010000000003
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -78,6 +79,7 @@ tracks/4/keys = {
 _data = {
 &"RESET": SubResource("Animation_fb0bx"),
 &"harenuki": ExtResource("5_62ipa"),
+&"test": ExtResource("6_s2i74"),
 &"younggirla": ExtResource("4_vl247")
 }
 
@@ -110,9 +112,9 @@ lyric_strip = NodePath("CanvasLayer/Control/HBoxContainer")
 
 [node name="HomeButton" type="Button" parent="." unique_id=2035042155]
 layout_mode = 0
-offset_left = -279.99994
+offset_left = -305.59988
 offset_top = -44.800003
-offset_right = -64.99994
+offset_right = -90.599884
 offset_bottom = 8.199997
 theme = ExtResource("6_vl247")
 text = "Return Home"
@@ -162,6 +164,14 @@ size_flags_vertical = 0
 offset_transform_position = Vector2(0, 50)
 offset_transform_visual_only = false
 
+[node name="Translation" type="Label" parent="CanvasLayer" unique_id=1948238326]
+offset_left = 563.0
+offset_top = 131.0
+offset_right = 1879.0
+offset_bottom = 254.0
+theme_override_font_sizes/font_size = 32
+text = "test ouhasdijpjod"
+
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=148476918]
 clip_contents = true
 anchors_preset = 15
@@ -198,9 +208,9 @@ script = ExtResource("4_ag8nt")
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -889.0
+offset_left = -921.0
 offset_top = 695.0
-offset_right = -702.0
+offset_right = -734.0
 offset_bottom = 718.0
 grow_horizontal = 2
 scale = Vector2(2, 2)
@@ -220,10 +230,10 @@ offset_bottom = 23.0
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=13179199]
 layout_mode = 0
-offset_left = -312.79996
-offset_top = 10.400001
-offset_right = -272.79996
-offset_bottom = 50.4
+offset_left = -338.39996
+offset_top = 10.399994
+offset_right = -298.39996
+offset_bottom = 50.399994
 scale = Vector2(7.175999, 7.4640007)
 expand_mode = 1
 
